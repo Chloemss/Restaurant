@@ -1,0 +1,238 @@
+/* ── Reservation — fond rouge ── */
+.Reservation.is--red {
+  background: #c23c48;
+  padding-bottom: 60px;
+  position: relative;
+}
+
+.Reservation__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 7rem 2rem 4rem;
+}
+
+.Reservation__inner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 8rem);
+  color: #fff;
+  line-height: 0.95;
+  margin-bottom: 2.5rem;
+}
+
+/* Bouton "Réserver" — rond avec bordure */
+.Reservation__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  border-radius: 40px;
+  padding: 1rem 2.5rem;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  transition: background 0.25s, border-color 0.25s;
+}
+.Reservation__btn:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.8);
+}
+
+.Reservation__inner p {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+}
+
+/* ── Panneau de réservation (modal slide-up) ── */
+.ReservationPanel {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  transform: translateY(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.7s cubic-bezier(0.36, 0.33, 0, 1),
+              visibility 0s linear 0.7s;
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.ReservationPanel.is--open {
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: all;
+  transition: transform 0.7s cubic-bezier(0.36, 0.33, 0, 1),
+              visibility 0s linear 0s;
+}
+
+/* Overlay foncé */
+.ReservationPanel__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(2,11,10,0.8);
+  z-index: -1;
+}
+
+/* Bouton fermer */
+.ReservationPanel__close {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  transition: color 0.2s;
+}
+.ReservationPanel__close:hover { color: #eba13d; }
+
+.ReservationPanel__cross {
+  display: block;
+  width: 18px;
+  height: 18px;
+  position: relative;
+}
+.ReservationPanel__cross::before,
+.ReservationPanel__cross::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: center;
+}
+.ReservationPanel__cross::before { transform: translateY(-50%) rotate(45deg); }
+.ReservationPanel__cross::after  { transform: translateY(-50%) rotate(-45deg); }
+
+/* Blocs Manger / Jouer */
+.ReservationPanel__block {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  overflow: hidden;
+  transition: flex 0.8s cubic-bezier(0.36, 0.33, 0, 1);
+}
+
+@media (hover: hover) {
+  .ReservationPanel__block:hover {
+    flex: 2;
+  }
+}
+
+.ReservationPanel__block--eat {
+  background: #eba13d;
+  color: #020b0a;
+}
+.ReservationPanel__block--play {
+  background: #235c47;
+  color: #eba13d;
+}
+
+/* Image de fond simulée */
+.ReservationPanel__visual {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.ReservationPanel__block--eat .ReservationPanel__visual {
+  background: linear-gradient(135deg, rgba(235,161,61,0.3) 0%, transparent 60%), #1a0e08;
+  opacity: 0.5;
+}
+.ReservationPanel__block--play .ReservationPanel__visual {
+  background: linear-gradient(135deg, rgba(35,92,71,0.4) 0%, transparent 60%), #0a1a14;
+  opacity: 0.5;
+}
+
+.ReservationPanel__block-inner {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  padding: 5rem 2rem 3rem;
+  max-width: 400px;
+}
+
+.ReservationPanel__block-inner h3 {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: inherit;
+}
+.ReservationPanel__block--eat h3 { color: #020b0a; }
+
+.ReservationPanel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.2rem;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid currentColor;
+  transition: background 0.25s, color 0.25s;
+}
+.ReservationPanel__btn.is--red {
+  background: #c23c48;
+  border-color: #c23c48;
+  color: #fff;
+}
+.ReservationPanel__btn.is--red:hover {
+  background: #a82d38;
+  border-color: #a82d38;
+}
+.ReservationPanel__block--play .ReservationPanel__btn {
+  background: transparent;
+  border-color: #eba13d;
+  color: #eba13d;
+}
+.ReservationPanel__block--play .ReservationPanel__btn:hover {
+  background: #eba13d;
+  color: #020b0a;
+}
+
+.ReservationPanel__legend {
+  font-size: 0.72rem;
+  color: inherit;
+  opacity: 0.6;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .ReservationPanel {
+    flex-direction: column;
+  }
+  .ReservationPanel__block {
+    min-height: 50vh;
+  }
+}

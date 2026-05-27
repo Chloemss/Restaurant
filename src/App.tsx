@@ -1,0 +1,60 @@
+import { useState, useCallback, useEffect } from 'react'
+import Loader       from './components/Loader'
+import Navbar       from './components/Navbar'
+import Hero         from './components/Hero'
+import About        from './components/About'
+import Place        from './components/Place'
+import PageLinks    from './components/PageLinks'
+import Ambiance     from './components/Ambiance'
+import Teambuilding from './components/Teambuilding'
+import Reservation  from './components/Reservation'
+import Footer       from './components/Footer'
+import './App.css'
+
+export default function App() {
+  const [loaded, setLoaded]         = useState(false)
+  const [panelOpen, setPanelOpen]   = useState(false)
+
+  useEffect(() => {
+    document.body.classList.add('is-loading')
+  }, [])
+
+  const handleLoaderDone = useCallback(() => {
+    document.body.classList.remove('is-loading')
+    setLoaded(true)
+  }, [])
+
+  const openPanel = useCallback(() => {
+    setPanelOpen(true)
+    document.body.style.overflow = 'hidden'
+  }, [])
+
+  const closePanel = useCallback(() => {
+    setPanelOpen(false)
+    document.body.style.overflow = ''
+  }, [])
+
+  return (
+    <>
+      {!loaded && <Loader onDone={handleLoaderDone} />}
+
+      <div className={`site${loaded ? ' site--visible' : ''}`}>
+        <Navbar onReserve={openPanel} />
+        <main>
+          <Hero />
+          <About />
+          <Place />
+          <PageLinks />
+          <Ambiance />
+          <Teambuilding />
+          <Reservation
+            panelOpen={panelOpen}
+            onOpenPanel={openPanel}
+            onClosePanel={closePanel}
+          />
+        </main>
+        <Footer />
+      </div>
+    </>
+  )
+}

@@ -1,0 +1,107 @@
+/* ── Place — fond beige ── */
+.Place.is--beige {
+  background: #efe1d9;
+  padding: 5rem 2rem 7rem;
+}
+
+.Place__container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Icône cheval */
+.Place__icon {
+  color: #235c47;
+  display: block;
+  margin-bottom: 2.5rem;
+  font-style: normal;
+}
+
+/* Grande phrase typographique */
+.Place__content {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.5vw, 6rem);
+  text-transform: uppercase;
+  color: #020b0a;
+  line-height: 1.05;
+  width: 90%;
+}
+.Place__content > span {
+  display: block;
+}
+
+/* Ligne avec le lien reveal */
+.Place__link-wrap {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.Place__reveal-link {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  vertical-align: bottom;
+}
+
+.Place__reveal-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.5vw, 6rem);
+  text-transform: uppercase;
+  color: #020b0a;
+  line-height: 1.05;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+/* Underline animé */
+.Place__reveal-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #c23c48;
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: none;
+}
+
+/* Visual reveal (image simulée qui monte au hover) */
+.Place__reveal-visual {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #235c47, #1a3d2e);
+  transition: height 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.Place__reveal-link:hover .Place__reveal-title {
+  color: #c23c48;
+}
+.Place__reveal-link:hover .Place__reveal-visual {
+  height: 120%;
+}
+
+/* Virgule inline */
+.Place__comma {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.5vw, 6rem);
+  color: #020b0a;
+  margin-left: -0.15em;
+  line-height: 1.05;
+}
+
+@media (max-width: 768px) {
+  .Place.is--beige { padding: 4rem 1.5rem 5rem; }
+  .Place__content { width: 100%; }
+}

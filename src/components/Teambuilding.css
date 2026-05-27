@@ -1,0 +1,62 @@
+/* ── Teambuilding — fond violet/indigo foncé ── */
+.Teambuilding.is--purple {
+  background: #191d46;
+  min-height: 80vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.Teambuilding__container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 6rem 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Icône fer à cheval */
+.Teambuilding__icon {
+  font-style: normal;
+  display: block;
+  color: #efe1d9;
+  margin-bottom: 2.5rem;
+  opacity: 0.7;
+}
+
+/* Titre */
+.Teambuilding__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  color: #efe1d9;
+  line-height: 1.2;
+  margin-bottom: 2.5rem;
+}
+
+/* CTA */
+.Teambuilding__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #eba13d;
+  text-decoration: none;
+  padding: 1rem 2.2rem;
+  border: 1.5px solid #eba13d;
+  border-radius: 2px;
+  transition: background 0.25s, color 0.25s;
+}
+.Teambuilding__cta:hover {
+  background: #eba13d;
+  color: #020b0a;
+}

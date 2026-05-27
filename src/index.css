@@ -1,0 +1,42 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* ── Palette exacte luckyfolks.fr ── */
+  --green:      #235c47;
+  --green-dark: #003b2d;
+  --black:      #020b0a;
+  --amber:      #eba13d;
+  --red:        #c23c48;
+  --red-dark:   #b42638;
+  --cream:      #efe1d9;
+  --cream-alt:  #f5ece7;
+  --white:      #ffffff;
+
+  /* ── Typographie ── */
+  --font-display: 'Righteous', sans-serif;   /* ≈ Motter Corpus Std – arrondi, rétro */
+  --font-script:  'Sacramento', cursive;      /* ≈ Always In My Heart */
+  --font-mono:    'Space Mono', monospace;    /* ≈ GT Pressura Mono */
+  --font-body:    'DM Sans', sans-serif;      /* ≈ Pangram */
+
+  --nav-height: 80px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+body.is-loading { overflow: hidden; }
+
+img { display: block; max-width: 100%; }
+a   { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; font-family: var(--font-body); }
+
+.site {
+  opacity: 0;
+  transition: opacity 0.7s ease 0.1s;
+}
+.site--visible { opacity: 1; }

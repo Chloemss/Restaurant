@@ -1,0 +1,149 @@
+.Hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #020b0a;
+}
+
+/* Fond sombre avec photo simulée */
+.Hero__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 50%, rgba(35,92,71,0.22) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(2,11,10,0.55) 0%, rgba(2,11,10,0.3) 40%, rgba(2,11,10,0.7) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: cover, cover, 200px 200px;
+}
+
+/* ── Textes verticaux latéraux ── */
+.Hero__side {
+  position: absolute;
+  top: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  writing-mode: vertical-rl;
+  z-index: 3;
+}
+.Hero__side--left {
+  left: 1.4rem;
+  transform: translateY(-50%) rotate(180deg);
+}
+.Hero__side--right {
+  right: 1.4rem;
+  transform: translateY(-50%);
+}
+
+/* ── Titre central – TOUT EN AMBRE ── */
+.Hero__container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: var(--nav-height) 5rem 5rem;
+}
+
+.Hero__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  /* Même taille que vrai site : ~58px base, scale vw */
+  font-size: clamp(5.5rem, 13vw, 12rem);
+  line-height: 0.9;
+  /* Tout en ambre – exactement comme luckyfolks.fr */
+  color: #eba13d;
+  letter-spacing: 0.02em;
+  margin-bottom: 2.5rem;
+}
+
+.Hero__subtitle {
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 1vw, 0.75rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+/* ── Scroll line ── */
+.Hero__scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 3;
+}
+.Hero__scroll-line {
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(to bottom, rgba(235,161,61,0.7), transparent);
+  animation: scrollAnim 1.8s ease-in-out infinite;
+}
+@keyframes scrollAnim {
+  0%   { opacity:1; transform:scaleY(1);   transform-origin:top; }
+  100% { opacity:0; transform:scaleY(0);   transform-origin:top; }
+}
+.Hero__scroll-label {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+}
+
+/* ── Cercle rotatif "Scroll" bas-droite ── */
+.Hero__circular {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 2rem;
+  width: 110px;
+  height: 110px;
+  z-index: 3;
+  animation: spin 14s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.Hero__circular-svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.Hero__circular-text {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  fill: rgba(255,255,255,0.55);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+/* Icône main au centre du cercle – contra-rotation */
+.Hero__circular-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spin 14s linear infinite reverse; /* ne tourne pas */
+  color: rgba(255,255,255,0.55);
+}
+.Hero__circular-icon svg {
+  width: 20px;
+  height: 30px;
+}
+
+@media (max-width: 600px) {
+  .Hero__container { padding: var(--nav-height) 2rem 4rem; }
+  .Hero__title { font-size: clamp(4rem, 20vw, 5.5rem); }
+  .Hero__circular { width: 80px; height: 80px; bottom: 1rem; right: 1rem; }
+  .Hero__side { display: none; }
+}
