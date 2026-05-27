@@ -18,40 +18,46 @@
   color: inherit;
 }
 
-/* Image de fond simulée */
+/* ── Image de fond (photo réelle) ── */
 .PageLink__visual {
   position: absolute;
   inset: 0;
   z-index: 0;
-  transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1);
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.08);
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.36, 0.33, 0, 1),
+              transform 1s cubic-bezier(0.19, 1, 0.22, 1);
 }
+
 .PageLink--eat .PageLink__visual {
-  background:
-    linear-gradient(135deg, rgba(235,161,61,0.15) 0%, transparent 60%),
-    linear-gradient(180deg, rgba(2,11,10,0.5) 0%, rgba(2,11,10,0.2) 50%, rgba(2,11,10,0.6) 100%),
-    #1a0e08;
+  background-image: url('https://www.luckyfolks.fr/wp-content/uploads/2022/05/manger-1-1200x1200-c-default.jpg');
 }
 .PageLink--play .PageLink__visual {
-  background:
-    linear-gradient(135deg, rgba(35,92,71,0.25) 0%, transparent 60%),
-    linear-gradient(180deg, rgba(2,11,10,0.5) 0%, rgba(2,11,10,0.2) 50%, rgba(2,11,10,0.6) 100%),
-    #0a1a14;
+  background-image: url('https://www.luckyfolks.fr/wp-content/uploads/2025/05/petanque-lucky-folks-1200x1200-c-default.png');
 }
+
+/* ── Fond uni de base (visible quand pas de hover) ── */
+.PageLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: opacity 0.7s cubic-bezier(0.36, 0.33, 0, 1);
+}
+.PageLink--eat::after  { background: #1a0e08; }
+.PageLink--play::after { background: #0a1a14; }
 
 /* Grain overlay */
 .PageLink::before {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
   background-size: 200px 200px;
-}
-
-/* Séparateur entre les deux panneaux */
-.PageLink--play::before {
-  border-left: 1px solid rgba(255,255,255,0.06);
 }
 
 /* Contenu texte */
@@ -102,19 +108,29 @@
   transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-/* Hover : expansion + effets */
+/* ── Hover : image + expansion ── */
 @media (hover: hover) {
   .PageLink:hover {
     width: 65%;
   }
+
+  /* Révèle la photo */
+  .PageLink:hover .PageLink__visual {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Assombrit le fond uni pour laisser passer l'image */
+  .PageLink:hover::after {
+    opacity: 0.45;
+  }
+
   .PageLink:hover .PageLink__title::after {
     transform: scaleX(1);
   }
-  .PageLink:hover .PageLink__visual {
-    transform: scale(1.04);
-  }
+
   .PageLink:hover .PageLink__text {
-    color: rgba(255,255,255,0.9);
+    color: rgba(255,255,255,0.95);
   }
 }
 
