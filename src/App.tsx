@@ -5,6 +5,7 @@ import Hero         from './components/Hero'
 import About        from './components/About'
 import Place        from './components/Place'
 import PageLinks    from './components/PageLinks'
+import Menu         from './components/Menu'
 import Ambiance     from './components/Ambiance'
 import Teambuilding from './components/Teambuilding'
 import Reservation  from './components/Reservation'
@@ -45,6 +46,7 @@ export default function App() {
           <About />
           <Place />
           <PageLinks />
+          <Menu />
           <Ambiance />
           <Teambuilding />
           <Reservation
