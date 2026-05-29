@@ -1,223 +1,194 @@
 /* ═══════════════════════════════════════════
-   Visit — "Venez nous rendre visite"
-   Inspiré de fleshandbuns.com / map-callout
+   Visit — "Come and visit us"
+   Design fidèle à fleshandbuns.com
 ═══════════════════════════════════════════ */
 
 .Visit {
-  background: #f5ece7;
-  padding: 5rem 0 0;
+  position: relative;
+  min-height: 580px;
+  display: flex;
+  align-items: stretch;
   overflow: hidden;
 }
 
-/* ── En-tête ── */
-.Visit__intro {
-  padding: 0 4rem 3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.Visit__label {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #c23c48;
-  opacity: 0.85;
-}
-
-.Visit__title {
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 6vw, 6rem);
-  font-weight: 400;
-  line-height: 0.95;
-  color: #020b0a;
-  text-transform: uppercase;
-}
-
-/* ── Zone carte + card ── */
-.Visit__grid {
-  position: relative;
-  min-height: 560px;
-}
-
-/* ── Carte Google Maps (fond absolu) ── */
+/* ── Carte en fond (toute la section) ── */
 .Visit__map {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  z-index: 0;
 }
 
 .Visit__map iframe {
   width: 100%;
   height: 100%;
-  filter: grayscale(100%);
+  pointer-events: none;       /* figée comme une image */
+  filter: grayscale(100%) brightness(1.08);
   transition: filter 0.5s ease;
+  display: block;
 }
 
-.Visit__map:hover iframe {
-  filter: grayscale(0%);
+/* Couleur au hover de la section entière */
+.Visit:hover .Visit__map iframe {
+  filter: grayscale(0%) brightness(1);
 }
 
-/* Dégradé latéral pour fondre la carte dans la card */
-.Visit__map::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, transparent 50%, #020b0a 85%);
-  pointer-events: none;
-}
-
-/* ── Panneau contact (card flottante à droite) ── */
-.Visit__contact {
+/* ── Card blanche à droite ── */
+.Visit__card {
   position: relative;
   z-index: 10;
-  background: #020b0a;
-  color: #f5ece7;
+  margin-left: auto;
+  width: 380px;
+  min-height: 100%;
+  background: #ffffff;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 2.5rem;
-  padding: 4rem 3rem;
-  width: 420px;
-  margin-left: auto;
-  min-height: 560px;
+  align-items: center;
+  text-align: center;
+  border-left: 1px solid #e0e2e3;
 }
 
-/* ── Nom & adresse ── */
-.Visit__contact-title h3 {
+/* ── Logo / en-tête card ── */
+.Visit__card-logo {
+  width: 100%;
+  padding: 2rem 2rem 1.5rem;
+  border-bottom: 1.5px solid #e0e2e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Visit__card-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #020b0a;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── Corps : nom + ville + adresse ── */
+.Visit__card-body {
+  padding: 2rem 2rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.Visit__card-brand {
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #eba13d;
-  margin-bottom: 0.5rem;
+  color: #020b0a;
+  margin: 0;
 }
 
-.Visit__contact-title h2 {
+.Visit__card-city {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3vw, 3rem);
+  font-size: clamp(2.2rem, 3.5vw, 3rem);
   font-weight: 400;
-  color: #f5ece7;
   line-height: 1;
+  color: #020b0a;
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  margin: 0.25rem 0 0.75rem;
 }
 
-.Visit__contact-title p {
+.Visit__card-address {
   font-family: var(--font-body);
-  font-size: 0.85rem;
-  line-height: 1.8;
-  color: rgba(245, 236, 231, 0.65);
+  font-size: 0.875rem;
+  line-height: 1.9;
+  color: #555;
+  font-style: normal;
 }
 
-/* ── Icônes ── */
+/* ── Icônes (cercles noirs remplis) ── */
 .Visit__icons {
   display: flex;
-  gap: 2rem;
+  gap: 1.75rem;
+  padding: 2rem 2rem 0;
 }
 
 .Visit__icon-link {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   text-decoration: none;
-  color: #f5ece7;
+  color: #020b0a;
   font-family: var(--font-body);
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.8;
-  transition: opacity 0.2s, color 0.2s;
+  transition: opacity 0.2s;
 }
 
 .Visit__icon-link:hover {
-  opacity: 1;
-  color: #eba13d;
+  opacity: 0.65;
 }
 
 .Visit__icon-circle {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 60px;
-  height: 60px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
-  border: 1.5px solid rgba(245, 236, 231, 0.35);
-  transition: border-color 0.2s;
-  color: inherit;
+  background: #020b0a;      /* cercle noir rempli */
+  color: #ffffff;           /* icône blanc */
+  flex-shrink: 0;
 }
 
-.Visit__icon-link:hover .Visit__icon-circle {
-  border-color: #eba13d;
-}
-
-/* ── Bouton CTA ── */
+/* ── Bouton CTA pleine largeur noir ── */
 .Visit__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 2.5rem;
-  background: #c23c48;
-  color: #fff;
-  border: 1.5px solid #c23c48;
-  border-radius: 2px;
+  display: block;
+  width: calc(100% - 4rem);
+  margin: 2rem 2rem 2.5rem;
+  padding: 1.1rem 1rem;
+  background: #020b0a;
+  color: #ffffff;
+  border: none;
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background 0.25s, border-color 0.25s;
-  align-self: flex-start;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.25s;
 }
 
 .Visit__btn:hover {
-  background: #a82d38;
-  border-color: #a82d38;
+  background: #c23c48;
 }
 
 /* ── Responsive ── */
-@media (max-width: 900px) {
-  .Visit__grid {
-    display: flex;
+@media (max-width: 768px) {
+  .Visit {
     flex-direction: column;
     min-height: auto;
   }
 
-  /* Sur mobile la carte redevient un bloc normal en haut */
   .Visit__map {
     position: relative;
     height: 280px;
-    flex-shrink: 0;
   }
 
-  .Visit__map::after {
-    background: linear-gradient(to bottom, transparent 50%, #020b0a 95%);
+  .Visit__map iframe {
+    filter: grayscale(100%) brightness(1.08);
   }
 
-  .Visit__contact {
+  .Visit:hover .Visit__map iframe {
+    filter: grayscale(100%) brightness(1.08); /* pas de hover sur mobile */
+  }
+
+  .Visit__card {
     width: 100%;
-    min-height: auto;
-    padding: 2.5rem 2rem;
-  }
-
-  .Visit__intro {
-    padding: 0 2rem 2.5rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .Visit__icons {
-    gap: 1.25rem;
-  }
-
-  .Visit__icon-circle {
-    width: 52px;
-    height: 52px;
+    margin-left: 0;
+    border-left: none;
+    border-top: 1px solid #e0e2e3;
   }
 }
