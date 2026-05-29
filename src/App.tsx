@@ -47,14 +47,14 @@ export default function App() {
         <main>
           <Hero />
           <About />
-          <Place />
-          {/* <Menu /> */}
           <MenuVideo />
           <PageLinks />
+          {/* <Menu /> */}
           {/* <Cocktails /> */}
-          <Ambiance />
-          <Teambuilding />
+          {/* <Ambiance /> */}
+          {/* <Teambuilding /> */}
           <Visit />
+          <Place />
           <Reservation
             panelOpen={panelOpen}
             onOpenPanel={openPanel}

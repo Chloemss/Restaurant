@@ -1,6 +1,6 @@
 /* ── Ambiance — fond vert très sombre ── */
 .Ambiance {
-  background: #003b2d;
+  background: var(--green-dark);
   min-height: 100vh;
   display: flex;
   flex-wrap: wrap;
@@ -30,10 +30,10 @@
 }
 
 .Ambiance__container h2 {
-  color: #fff;
-  font-family: var(--font-body);
-  font-size: clamp(1.2rem, 2.5vw, 2.2rem);
-  letter-spacing: 0.13em;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: 0.06em;
   font-weight: 400;
   text-transform: uppercase;
   margin: 0;
@@ -57,7 +57,7 @@
 }
 .Ambiance__paths path {
   fill: none;
-  stroke: #eba13d;
+  stroke: var(--amber);
   stroke-width: 1.5;
 }
 
@@ -86,7 +86,7 @@
 .Ambiance__word {
   position: relative;
   z-index: 10;
-  color: #eba13d;
+  color: var(--amber);
   font-family: var(--font-display);
   font-size: 11vw;
   pointer-events: none;

@@ -1,12 +1,13 @@
-/* ── Teambuilding — fond violet/indigo foncé ── */
+/* ── Teambuilding — fond noir profond ── */
 .Teambuilding.is--purple {
-  background: #191d46;
+  background: var(--black);
   min-height: 80vh;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   position: relative;
+  border-top: 1px solid rgba(255,255,255,0.06);
 }
 
 .Teambuilding__container {
@@ -25,16 +26,16 @@
 .Teambuilding__icon {
   font-style: normal;
   display: block;
-  color: #efe1d9;
+  color: var(--amber);
   margin-bottom: 2.5rem;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
 /* Titre */
 .Teambuilding__title {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 4.5vw, 4rem);
-  color: #efe1d9;
+  color: var(--cream);
   line-height: 1.2;
   margin-bottom: 2.5rem;
 }
@@ -44,19 +45,19 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-family: var(--label-family);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
   text-transform: uppercase;
-  color: #eba13d;
+  color: var(--amber);
   text-decoration: none;
-  padding: 1rem 2.2rem;
-  border: 1.5px solid #eba13d;
+  padding: 1rem 2.4rem;
+  border: 1.5px solid var(--amber);
   border-radius: 2px;
   transition: background 0.25s, color 0.25s;
 }
 .Teambuilding__cta:hover {
-  background: #eba13d;
-  color: #020b0a;
+  background: var(--amber);
+  color: var(--black);
 }

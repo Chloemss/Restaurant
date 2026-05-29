@@ -26,14 +26,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-family: var(--label-family);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
   text-transform: uppercase;
-  color: #fff;
+  color: var(--white);
   background: transparent;
-  border: 1.5px solid rgba(255,255,255,0.5);
+  border: 1.5px solid rgba(255,255,255,0.45);
   border-radius: 40px;
   padding: 1rem 2.5rem;
   cursor: pointer;
@@ -46,9 +46,9 @@
 }
 
 .Reservation__inner p {
-  font-size: 0.88rem;
-  color: rgba(255,255,255,0.6);
-  line-height: 1.7;
+  font-size: var(--body-size);
+  color: rgba(255,255,255,0.55);
+  line-height: var(--body-line);
 }
 
 /* ── Panneau de réservation (modal slide-up) ── */
@@ -94,12 +94,12 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-family: var(--label-family);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
   text-transform: uppercase;
-  color: rgba(255,255,255,0.7);
+  color: rgba(255,255,255,0.65);
   transition: color 0.2s;
 }
 .ReservationPanel__close:hover { color: #eba13d; }
@@ -218,10 +218,10 @@
   justify-content: center;
   padding: 1rem 2.2rem;
   border-radius: 2px;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-family: var(--label-family);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
   text-transform: uppercase;
   text-decoration: none;
   border: 1.5px solid currentColor;
@@ -247,10 +247,10 @@
 }
 
 .ReservationPanel__legend {
-  font-size: 0.72rem;
+  font-size: var(--label-size);
   color: inherit;
-  opacity: 0.6;
-  line-height: 1.5;
+  opacity: 0.55;
+  line-height: 1.6;
   font-style: italic;
 }
 

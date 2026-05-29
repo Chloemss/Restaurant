@@ -19,6 +19,15 @@
   --font-body:    'DM Sans', sans-serif;      /* ≈ Pangram */
 
   --nav-height: 80px;
+
+  /* ── Tokens typographiques ── */
+  --label-family:  var(--font-body);
+  --label-size:    0.72rem;
+  --label-weight:  600;
+  --label-spacing: 0.16em;
+
+  --body-size:     0.9rem;
+  --body-line:     1.8;
 }
 
 html { scroll-behavior: smooth; }

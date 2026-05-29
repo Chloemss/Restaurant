@@ -39,19 +39,19 @@
   margin-left: auto;
   width: 380px;
   min-height: 100%;
-  background: #ffffff;
+  background: var(--cream-alt);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  border-left: 1px solid #e0e2e3;
+  border-left: 1px solid rgba(2,11,10,0.1);
 }
 
 /* ── Logo / en-tête card ── */
 .Visit__card-logo {
   width: 100%;
   padding: 2rem 2rem 1.5rem;
-  border-bottom: 1.5px solid #e0e2e3;
+  border-bottom: 1.5px solid rgba(2,11,10,0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,12 +76,12 @@
 }
 
 .Visit__card-brand {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  font-family: var(--label-family);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
   text-transform: uppercase;
-  color: #020b0a;
+  color: var(--red);
   margin: 0;
 }
 
@@ -97,9 +97,9 @@
 
 .Visit__card-address {
   font-family: var(--font-body);
-  font-size: 0.875rem;
-  line-height: 1.9;
-  color: #555;
+  font-size: var(--body-size);
+  line-height: var(--body-line);
+  color: rgba(2,11,10,0.55);
   font-style: normal;
 }
 
@@ -116,11 +116,11 @@
   align-items: center;
   gap: 0.55rem;
   text-decoration: none;
-  color: #020b0a;
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  color: var(--black);
+  font-family: var(--label-family);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
   text-transform: uppercase;
   transition: opacity 0.2s;
 }
@@ -133,11 +133,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 62px;
-  height: 62px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  background: #020b0a;      /* cercle noir rempli */
-  color: #ffffff;           /* icône blanc */
+  background: var(--black);
+  color: var(--cream-alt);
   flex-shrink: 0;
 }
 
@@ -147,13 +147,13 @@
   width: calc(100% - 4rem);
   margin: 2rem 2rem 2.5rem;
   padding: 1.1rem 1rem;
-  background: #020b0a;
-  color: #ffffff;
+  background: var(--black);
+  color: var(--white);
   border: none;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-family: var(--label-family);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
   text-transform: uppercase;
   text-decoration: none;
   text-align: center;
@@ -162,7 +162,7 @@
 }
 
 .Visit__btn:hover {
-  background: #c23c48;
+  background: var(--red);
 }
 
 /* ── Responsive ── */

@@ -1,12 +1,12 @@
 import { useState, useRef } from 'react'
 import './Place.css'
 
-type RevealKey = 'manger' | 'jouer' | 'boire'
+type RevealKey = 'manger' | 'boire' | 'profiter'
 
 const REVEALS: Record<RevealKey, { href: string; video: string }> = {
-  manger: { href: '#carte',       video: '/videos/hotel.mp4' },
-  jouer:  { href: '#jeux',        video: '/videos/restaurant.mp4'      },
-  boire:  { href: '#carte-video', video: '/videos/cocktail.mp4'  },
+  manger: { href: '#carte',       video: '/videos/restaurant.mp4' },
+  boire:  { href: '#jeux',        video: '/videos/cocktail.mp4'      },
+  profiter:  { href: '#carte-video', video: '/videos/hotel.mp4'  },
 }
 
 export default function Place() {
@@ -80,13 +80,13 @@ export default function Place() {
             {revealLink('manger', 'manger')}
             <span className="Place__comma">,</span>
             {' '}
-            {revealLink('jouer', 'jouer')}
+            {revealLink('boire', 'boire')}
           </span>
           <span className="Place__line">
             {'et '}
-            {revealLink('boire', 'boire un verre')}
+            {revealLink('profiter', 'profiter')}
           </span>
-          <span className="Place__line">au même endroit.</span>
+          <span className="Place__line">au coeur du village</span>
         </div>
 
       </div>
