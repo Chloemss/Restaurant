@@ -10,6 +10,7 @@ import Cocktails       from './components/Cocktails'
 import MenuVideo       from './components/MenuVideo'
 import Ambiance     from './components/Ambiance'
 import Teambuilding from './components/Teambuilding'
+import Visit        from './components/Visit'
 import Reservation  from './components/Reservation'
 import Footer       from './components/Footer'
 import './App.css'
@@ -53,6 +54,7 @@ export default function App() {
           {/* <Cocktails /> */}
           <Ambiance />
           <Teambuilding />
+          <Visit />
           <Reservation
             panelOpen={panelOpen}
             onOpenPanel={openPanel}

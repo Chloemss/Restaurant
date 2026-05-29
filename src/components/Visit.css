@@ -1,0 +1,223 @@
+/* ═══════════════════════════════════════════
+   Visit — "Venez nous rendre visite"
+   Inspiré de fleshandbuns.com / map-callout
+═══════════════════════════════════════════ */
+
+.Visit {
+  background: #f5ece7;
+  padding: 5rem 0 0;
+  overflow: hidden;
+}
+
+/* ── En-tête ── */
+.Visit__intro {
+  padding: 0 4rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.Visit__label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c23c48;
+  opacity: 0.85;
+}
+
+.Visit__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 400;
+  line-height: 0.95;
+  color: #020b0a;
+  text-transform: uppercase;
+}
+
+/* ── Zone carte + card ── */
+.Visit__grid {
+  position: relative;
+  min-height: 560px;
+}
+
+/* ── Carte Google Maps (fond absolu) ── */
+.Visit__map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.Visit__map iframe {
+  width: 100%;
+  height: 100%;
+  filter: grayscale(100%);
+  transition: filter 0.5s ease;
+}
+
+.Visit__map:hover iframe {
+  filter: grayscale(0%);
+}
+
+/* Dégradé latéral pour fondre la carte dans la card */
+.Visit__map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 50%, #020b0a 85%);
+  pointer-events: none;
+}
+
+/* ── Panneau contact (card flottante à droite) ── */
+.Visit__contact {
+  position: relative;
+  z-index: 10;
+  background: #020b0a;
+  color: #f5ece7;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 4rem 3rem;
+  width: 420px;
+  margin-left: auto;
+  min-height: 560px;
+}
+
+/* ── Nom & adresse ── */
+.Visit__contact-title h3 {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #eba13d;
+  margin-bottom: 0.5rem;
+}
+
+.Visit__contact-title h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 400;
+  color: #f5ece7;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.Visit__contact-title p {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: rgba(245, 236, 231, 0.65);
+}
+
+/* ── Icônes ── */
+.Visit__icons {
+  display: flex;
+  gap: 2rem;
+}
+
+.Visit__icon-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: #f5ece7;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.Visit__icon-link:hover {
+  opacity: 1;
+  color: #eba13d;
+}
+
+.Visit__icon-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 236, 231, 0.35);
+  transition: border-color 0.2s;
+  color: inherit;
+}
+
+.Visit__icon-link:hover .Visit__icon-circle {
+  border-color: #eba13d;
+}
+
+/* ── Bouton CTA ── */
+.Visit__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  background: #c23c48;
+  color: #fff;
+  border: 1.5px solid #c23c48;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s, border-color 0.25s;
+  align-self: flex-start;
+}
+
+.Visit__btn:hover {
+  background: #a82d38;
+  border-color: #a82d38;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .Visit__grid {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  /* Sur mobile la carte redevient un bloc normal en haut */
+  .Visit__map {
+    position: relative;
+    height: 280px;
+    flex-shrink: 0;
+  }
+
+  .Visit__map::after {
+    background: linear-gradient(to bottom, transparent 50%, #020b0a 95%);
+  }
+
+  .Visit__contact {
+    width: 100%;
+    min-height: auto;
+    padding: 2.5rem 2rem;
+  }
+
+  .Visit__intro {
+    padding: 0 2rem 2.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .Visit__icons {
+    gap: 1.25rem;
+  }
+
+  .Visit__icon-circle {
+    width: 52px;
+    height: 52px;
+  }
+}
