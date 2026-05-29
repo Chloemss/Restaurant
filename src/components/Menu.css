@@ -119,7 +119,7 @@
 /* Tirets pointillés */
 .Menu__dish-dots {
   flex: 1;
-  border-bottom: 2px dashed rgba(2,11,10,0.18);
+  border-bottom: 0px dashed rgba(2,11,10,0.18);
   margin-bottom: 0.3rem;
   min-width: 2rem;
 }
@@ -165,37 +165,45 @@
   border: 1px solid rgba(35,92,71,0.2);
 }
 
-/* ── Allergènes ── */
+/* ── Allergènes — icônes SVG line-art ── */
 .Menu__dish-allergens {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
 }
+
+/* Couleur des icônes selon catégorie */
+.Menu__dish-allergens--red   { color: #c23c48; }
+.Menu__dish-allergens--amber { color: #eba13d; }
+.Menu__dish-allergens--green { color: #235c47; }
 
 .Menu__allergen {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.15rem 0.45rem;
-  border-radius: 3px;
-  background: rgba(2,11,10,0.05);
-  border: 1px solid rgba(2,11,10,0.08);
+  gap: 0.1rem;
   cursor: help;
-  transition: background 0.18s;
+  opacity: 0.7;
+  transition: opacity 0.2s;
 }
-.Menu__allergen:hover { background: rgba(2,11,10,0.1); }
+.Menu__allergen:hover { opacity: 1; }
 
-.Menu__allergen-icon  {
-  font-size: 0.72rem;
-  line-height: 1;
+/* L'icône SVG elle-même */
+.Menu__allergen svg {
+  width: 22px;
+  height: 22px;
+  display: block;
 }
+
 .Menu__allergen-label {
   font-family: var(--font-mono);
-  font-size: 0.5rem;
-  letter-spacing: 0.05em;
+  font-size: 0.44rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(2,11,10,0.5);
+  color: rgba(2,11,10,0.45);
   white-space: nowrap;
+  text-align: center;
 }
 
 /* ── Colonne décorative ── */
@@ -255,12 +263,22 @@
 
 .Menu__legend-item {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.55rem;
   color: rgba(2,11,10,0.4);
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.3rem;
   letter-spacing: 0.03em;
+}
+
+.Menu__legend-icon {
+  display: flex;
+  align-items: center;
+  color: rgba(2,11,10,0.35);
+}
+.Menu__legend-icon svg {
+  width: 18px;
+  height: 18px;
 }
 
 .Menu__legend-note {

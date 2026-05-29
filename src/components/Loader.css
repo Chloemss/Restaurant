@@ -14,8 +14,9 @@
 }
 
 .Loader--leaving {
-  transform: translateY(-100%);
-  opacity: 0;
+  transform:      translateY(-100%);
+  opacity:        0;
+  pointer-events: none; /* laisse passer les clics pendant l'animation de sortie */
 }
 
 .Loader__inner {

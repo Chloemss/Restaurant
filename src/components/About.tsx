@@ -28,25 +28,19 @@ export default function About() {
         <div className="About__visual">
           <div className="About__visual-bg" />
 
-          {/* "Aimer la vie et tout ce qui va avec" — texte sur courbe animé */}
-          <div className="About__floating">
-            <svg className="About__svgDefs" style={{ display: 'none' }}>
-              <defs>
-                <path id="wavePath"
-                  d="M0.22,72.76c0,0,372.37-181.35,1029.63,30.52S2070.7,72.76,2070.7,72.76" />
-              </defs>
-            </svg>
-            <div className="About__floating-inner">
-              {[0, 1, 2].map(i => (
-                <svg key={i} className={`About__svgText About__svgText--${i}`}
-                  width="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1400 190">
-                  <text>
-                    <textPath xlinkHref="#wavePath" href="#wavePath">
-                      {'Aimer la vie et tout ce qui va avec Aimer la vie et tout ce qui va avec '}
-                    </textPath>
-                  </text>
-                </svg>
-              ))}
+          {/* "Aimer la vie et tout ce qui va avec" — marquee animé */}
+          <div className="About__floating" aria-hidden="true">
+            <div className="About__marquee-tilt">
+              <div className="About__marquee">
+                {[0, 1].map(i => (
+                  <span key={i} className="About__marquee-run">
+                    Aimer&nbsp;la&nbsp;vie&nbsp;et&nbsp;tout&nbsp;ce&nbsp;qui&nbsp;va&nbsp;avec
+                    <span className="About__marquee-star"> ✦ </span>
+                    Eat&nbsp;·&nbsp;Drink&nbsp;·&nbsp;Play
+                    <span className="About__marquee-star"> ✦ </span>
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
