@@ -47,9 +47,9 @@ export default function App() {
           <Hero />
           <About />
           <Place />
-          <PageLinks />
           {/* <Menu /> */}
           <MenuVideo />
+          <PageLinks />
           {/* <Cocktails /> */}
           <Ambiance />
           <Teambuilding />

@@ -44,6 +44,10 @@ export default function Reservation({ panelOpen, onOpenPanel, onClosePanel }: Re
 
         {/* Bloc Manger */}
         <div className="ReservationPanel__block ReservationPanel__block--eat">
+          <div className="ReservationPanel__visual" aria-hidden="true">
+            <img src="/tablet.jpg" alt="" />
+          </div>
+          <div className="ReservationPanel__color-overlay" aria-hidden="true" />
           <div className="ReservationPanel__block-inner">
             <h3>
               Vous souhaitez{' '}
@@ -61,11 +65,14 @@ export default function Reservation({ panelOpen, onOpenPanel, onClosePanel }: Re
               *Mais vous pourrez quand même jouer sur place sans réservation (selon disponibilités)
             </span>
           </div>
-          <div className="ReservationPanel__visual" aria-hidden="true" />
         </div>
 
         {/* Bloc Jouer */}
         <div className="ReservationPanel__block ReservationPanel__block--play">
+          <div className="ReservationPanel__visual" aria-hidden="true">
+            <img src="/drap.jpg" alt="" />
+          </div>
+          <div className="ReservationPanel__color-overlay" aria-hidden="true" />
           <div className="ReservationPanel__block-inner">
             <h3>
               Ou plutôt{' '}
@@ -83,7 +90,6 @@ export default function Reservation({ panelOpen, onOpenPanel, onClosePanel }: Re
               *Mais vous pourrez quand même manger sur place avant, pendant ou après ! (selon disponibilités)
             </span>
           </div>
-          <div className="ReservationPanel__visual" aria-hidden="true" />
         </div>
       </div>
     </>

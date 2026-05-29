@@ -25,25 +25,7 @@ export default function About() {
         </div>
 
         {/* Visuel avec texte flottant animé */}
-        <div className="About__visual">
-          <div className="About__visual-bg" />
 
-          {/* "Aimer la vie et tout ce qui va avec" — marquee animé */}
-          <div className="About__floating" aria-hidden="true">
-            <div className="About__marquee-tilt">
-              <div className="About__marquee">
-                {[0, 1].map(i => (
-                  <span key={i} className="About__marquee-run">
-                    Aimer&nbsp;la&nbsp;vie&nbsp;et&nbsp;tout&nbsp;ce&nbsp;qui&nbsp;va&nbsp;avec
-                    <span className="About__marquee-star"> ✦ </span>
-                    Eat&nbsp;·&nbsp;Drink&nbsp;·&nbsp;Play
-                    <span className="About__marquee-star"> ✦ </span>
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
 
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState } from 'react'
 import './Menu.css'
 import './MenuVideo.css'
 
@@ -144,7 +144,7 @@ interface Dish {
   badge?: string
   vege?: boolean
   allergenes?: AllergenKey[]
-  videoSrc?: string
+  imgSrc?: string
 }
 
 interface Category {
@@ -158,38 +158,38 @@ const CATEGORIES: Category[] = [
   {
     id: 'manger', label: 'Manger', color: 'red',
     items: [
-      { nom: 'Lucky Burger',          desc: 'Steak haché charolais, cheddar fondu, oignons caramélisés, sauce secrète',  prix: '16€', badge: 'Best-seller', allergenes: ['gluten','lait','oeufs','sesame'],    videoSrc: '/videos/verre1.mp4' },
-      { nom: 'Planche Charcuterie',   desc: 'Saucisson, jambon de pays, cornichons, moutarde à l\'ancienne',             prix: '14€', allergenes: ['gluten','moutarde','sulfites'],                               videoSrc: '/videos/verre2.mp4' },
-      { nom: 'Salade César',          desc: 'Poulet grillé, parmesan, croutons maison, sauce César',                    prix: '13€', allergenes: ['gluten','lait','oeufs','poisson'],                             videoSrc: '/videos/verre3.mp4' },
-      { nom: 'Burger Végétarien',     desc: 'Galette de légumes rôtis, avocat, tomates confites, sauce yaourt',         prix: '14€', vege: true, allergenes: ['gluten','lait','sesame'],                         videoSrc: '/videos/menu/manger.mp4' },
-      { nom: 'Pavé de Saumon',        desc: 'Purée maison, légumes de saison, beurre blanc au citron',                  prix: '18€', allergenes: ['poisson','lait'],                                             videoSrc: '/videos/menu/manger.mp4' },
-      { nom: 'Soupe du Jour',         desc: 'Préparée chaque matin selon l\'arrivage, pain de campagne',                prix: '7€',  vege: true, allergenes: ['gluten','celeri'],                                videoSrc: '/videos/menu/manger.mp4' },
-      { nom: 'Sticky Toffee Pudding', desc: 'Caramel beurre salé, crème anglaise vanille, glace vanille',              prix: '8€',  badge: 'Coup de cœur', allergenes: ['gluten','lait','oeufs'],               videoSrc: '/videos/menu/manger.mp4' },
-      { nom: 'Tarte du Moment',       desc: 'Recette du chef — ardoise du jour',                                        prix: '9€',  allergenes: ['gluten','oeufs','lait'],                                      videoSrc: '/videos/menu/manger.mp4' },
+      { nom: 'Lucky Burger',          desc: 'Steak haché charolais, cheddar fondu, oignons caramélisés, sauce secrète',  prix: '16€', badge: 'Best-seller', allergenes: ['gluten','lait','oeufs','sesame'],    imgSrc: '/mojito.jpg' },
+      { nom: 'Planche Charcuterie',   desc: 'Saucisson, jambon de pays, cornichons, moutarde à l\'ancienne',             prix: '14€', allergenes: ['gluten','moutarde','sulfites'],                               imgSrc: '/capi.jpg' },
+      { nom: 'Salade César',          desc: 'Poulet grillé, parmesan, croutons maison, sauce César',                    prix: '13€', allergenes: ['gluten','lait','oeufs','poisson'],                             imgSrc: '/juice.jpg' },
+      { nom: 'Burger Végétarien',     desc: 'Galette de légumes rôtis, avocat, tomates confites, sauce yaourt',         prix: '14€', vege: true, allergenes: ['gluten','lait','sesame'],                         imgSrc: '/pamplemousse.jpg' },
+      { nom: 'Pavé de Saumon',        desc: 'Purée maison, légumes de saison, beurre blanc au citron',                  prix: '18€', allergenes: ['poisson','lait'],                                             imgSrc: '/mojito.jpg' },
+      { nom: 'Soupe du Jour',         desc: 'Préparée chaque matin selon l\'arrivage, pain de campagne',                prix: '7€',  vege: true, allergenes: ['gluten','celeri'],                                imgSrc: '/mojito.jpg' },
+      { nom: 'Sticky Toffee Pudding', desc: 'Caramel beurre salé, crème anglaise vanille, glace vanille',              prix: '8€',  badge: 'Coup de cœur', allergenes: ['gluten','lait','oeufs'],               imgSrc: '/mojito.jpg' },
+      { nom: 'Tarte du Moment',       desc: 'Recette du chef — ardoise du jour',                                        prix: '9€',  allergenes: ['gluten','oeufs','lait'],                                      imgSrc: '/mojito.jpg' },
     ],
   },
   {
     id: 'boire', label: 'Boire', color: 'amber',
     items: [
-      { nom: 'Lucky Sour',          desc: 'Whisky bourbon, citron, sirop de miel, blanc d\'œuf',  prix: '11€', badge: 'Signature', allergenes: ['oeufs','sulfites'],      videoSrc: '/videos/menu/boire.mp4' },
-      { nom: 'Spritz Foire',        desc: 'Aperol, prosecco, orange, eau gazeuse',                prix: '10€', allergenes: ['sulfites'],                                  videoSrc: '/videos/menu/boire.mp4' },
-      { nom: 'Moscow Mule',         desc: 'Vodka, ginger beer, citron vert, menthe fraîche',      prix: '10€', allergenes: [],                                            videoSrc: '/videos/menu/boire.mp4' },
-      { nom: 'Margarita Classique', desc: 'Tequila blanco, Cointreau, citron vert, fleur de sel', prix: '11€', allergenes: ['sulfites'],                                  videoSrc: '/videos/menu/boire.mp4' },
-      { nom: 'Virgin Colada',       desc: 'Ananas, crème de coco, citron vert — sans alcool',     prix: '8€',  badge: 'Mocktail', allergenes: ['fruits_a_coques'],        videoSrc: '/videos/menu/boire.mp4' },
-      { nom: 'Limonade Maison',     desc: 'Citrons pressés du jour, menthe, eau pétillante',      prix: '6€',  badge: 'Mocktail', vege: true, allergenes: [],             videoSrc: '/videos/menu/boire.mp4' },
-      { nom: 'Bière Artisanale',    desc: 'Sélection de brasseries locales du moment',            prix: '6€',  allergenes: ['gluten'],                                    videoSrc: '/videos/menu/boire.mp4' },
-      { nom: 'Vin de la Maison',    desc: 'Rouge, blanc ou rosé — ardoise du jour',               prix: '5€',  allergenes: ['sulfites'],                                  videoSrc: '/videos/menu/boire.mp4' },
+      { nom: 'Lucky Sour',          desc: 'Whisky bourbon, citron, sirop de miel, blanc d\'œuf',  prix: '11€', badge: 'Signature', allergenes: [],      imgSrc: '/mojito.jpg' },
+      { nom: 'Spritz Foire',        desc: 'Aperol, prosecco, orange, eau gazeuse',                prix: '10€', allergenes: [],                                  imgSrc: '/capi.jpg' },
+      { nom: 'Moscow Mule',         desc: 'Vodka, ginger beer, citron vert, menthe fraîche',      prix: '10€', allergenes: [],                                            imgSrc: '/juice.jpg' },
+      { nom: 'Margarita Classique', desc: 'Tequila blanco, Cointreau, citron vert, fleur de sel', prix: '11€', allergenes: [],                                  imgSrc: '/pamplemousse.jpg' },
+      { nom: 'Virgin Colada',       desc: 'Ananas, crème de coco, citron vert — sans alcool',     prix: '8€',  badge: 'Mocktail', allergenes: [],        imgSrc: '/mojito.jpg' },
+      { nom: 'Limonade Maison',     desc: 'Citrons pressés du jour, menthe, eau pétillante',      prix: '6€',  badge: 'Mocktail', vege: true, allergenes: [],             imgSrc: '/capi.jpg' },
+      { nom: 'Bière Artisanale',    desc: 'Sélection de brasseries locales du moment',            prix: '6€',  allergenes: [],                                    imgSrc: '/juice.jpg' },
+      { nom: 'Vin de la Maison',    desc: 'Rouge, blanc ou rosé — ardoise du jour',               prix: '5€',  allergenes: [],                                  imgSrc: '/pamplemousse.jpg' },
     ],
   },
   {
     id: 'snacking', label: 'Snacking', color: 'green',
     items: [
-      { nom: 'Frites Maison',   desc: 'Pommes de terre fraîches, sauce au choix',            prix: '4€',  vege: true, allergenes: ['gluten'],                         videoSrc: '/videos/menu/snacking.mp4' },
-      { nom: 'Onion Rings',     desc: 'Rondelles d\'oignons panées, sauce ranch',            prix: '5€',  vege: true, allergenes: ['gluten','oeufs','lait'],           videoSrc: '/videos/menu/snacking.mp4' },
-      { nom: 'Nuggets Poulet',  desc: '6 pièces croustillantes, sauce BBQ fumée maison',    prix: '7€',  allergenes: ['gluten','oeufs'],                              videoSrc: '/videos/menu/snacking.mp4' },
-      { nom: 'Nachos Festifs',  desc: 'Guacamole, salsa maison, sour cream, jalapeños',     prix: '9€',  badge: 'Best-seller', vege: true, allergenes: ['lait'],      videoSrc: '/videos/menu/snacking.mp4' },
-      { nom: 'Cheese Balls',    desc: 'Cœur de cheddar fondant, enrobage doré',             prix: '6€',  vege: true, allergenes: ['gluten','lait','oeufs'],           videoSrc: '/videos/menu/snacking.mp4' },
-      { nom: 'Mini Sliders ×3', desc: 'Bœuf, comté fondu, cornichon, brioche grillée',     prix: '10€', allergenes: ['gluten','lait','oeufs','sesame'],              videoSrc: '/videos/menu/snacking.mp4' },
+      { nom: 'Frites Maison',   desc: 'Pommes de terre fraîches, sauce au choix',            prix: '4€',  vege: true, allergenes: ['gluten'],                         imgSrc: '/mojito.jpg' },
+      { nom: 'Onion Rings',     desc: 'Rondelles d\'oignons panées, sauce ranch',            prix: '5€',  vege: true, allergenes: ['gluten','oeufs','lait'],           imgSrc: '/mojito.jpg' },
+      { nom: 'Nuggets Poulet',  desc: '6 pièces croustillantes, sauce BBQ fumée maison',    prix: '7€',  allergenes: ['gluten','oeufs'],                              imgSrc: '/mojito.jpg' },
+      { nom: 'Nachos Festifs',  desc: 'Guacamole, salsa maison, sour cream, jalapeños',     prix: '9€',  badge: 'Best-seller', vege: true, allergenes: ['lait'],      imgSrc: '/mojito.jpg' },
+      { nom: 'Cheese Balls',    desc: 'Cœur de cheddar fondant, enrobage doré',             prix: '6€',  vege: true, allergenes: ['gluten','lait','oeufs'],           imgSrc: '/mojito.jpg' },
+      { nom: 'Mini Sliders ×3', desc: 'Bœuf, comté fondu, cornichon, brioche grillée',     prix: '10€', allergenes: ['gluten','lait','oeufs','sesame'],              imgSrc: '/mojito.jpg' },
     ],
   },
 ]
@@ -197,7 +197,6 @@ const CATEGORIES: Category[] = [
 export default function MenuVideo() {
   const [active, setActive]         = useState('manger')
   const [selectedDish, setSelected] = useState<string | null>(null)
-  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({})
 
   const cat = CATEGORIES.find(c => c.id === active)!
 
@@ -208,10 +207,8 @@ export default function MenuVideo() {
   }
 
   const enterDish = (dish: Dish) => {
-    if (!dish.videoSrc) return
+    if (!dish.imgSrc) return
     setSelected(dish.nom)
-    const vid = videoRefs.current[dish.nom]
-    if (vid) { vid.currentTime = 0; vid.play().catch(() => {}) }
   }
 
   const handleBodyLeave = () => setSelected(null)
@@ -219,12 +216,12 @@ export default function MenuVideo() {
   const videoOpen = selectedDish !== null
 
   return (
-    <section className="Menu" id="carte-video" style={{ borderTop: '3px solid #eba13d' }}>
+    <section className="Menu" id="carte-video">
 
-      {/* ── Label distinctif ── */}
+      {/* ── Label distinctif ──
       <div style={{ textAlign: 'center', padding: '0.6rem 1rem 0', fontFamily: 'var(--font-mono)', fontSize: '0.6rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#eba13d', opacity: 0.7 }}>
-        ▶ Survolez un plat pour voir la vidéo
-      </div>
+        ▶ Survolez un plat pour voir la photo
+      </div> */}
 
       {/* ── Onglets ── */}
       <div className="Menu__tabs">
@@ -313,33 +310,30 @@ export default function MenuVideo() {
             <span className={`Menu__deco-word Menu__deco-word--${cat.color}`}>Menu</span>
           </div>
 
-          {/* Encart vidéo — même cellule [1,1] : se superpose aux lettres */}
+          {/* Encart image — même cellule [1,1] : se superpose aux lettres */}
           <div
             style={{
               gridRow:      1,
               gridColumn:   1,
-              justifySelf:  'center',
-              alignSelf:    'start',
+              justifySelf:  'left',
+              alignSelf:    'center',
               position:     'relative',
-              width:        '200px',
-              height:       '700px',
+              width:        '300px',
+              height:       '500px',
               borderRadius: '14px',
               overflow:     'hidden',
-              background:   '#111',
+              // background:   '#111',
               opacity:      videoOpen ? 1 : 0,
               transition:   'opacity 0.4s ease',
               pointerEvents:'none',
-              boxShadow:    '0 8px 32px rgba(0,0,0,0.3)',
+              // boxShadow:    '0 8px 32px rgba(0,0,0,0.3)',
             }}
           >
-            {cat.items.map(dish => dish.videoSrc ? (
-              <video
+            {cat.items.map(dish => dish.imgSrc ? (
+              <img
                 key={dish.nom}
-                ref={el => { videoRefs.current[dish.nom] = el }}
-                muted
-                loop
-                playsInline
-                src={dish.videoSrc}
+                src={dish.imgSrc}
+                alt={dish.nom}
                 style={{
                   position:   'absolute',
                   inset:      0,
