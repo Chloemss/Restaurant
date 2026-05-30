@@ -76,6 +76,11 @@ export default function Place() {
         {/* ── Grande phrase typographique ── */}
         <div className="Place__content">
           <span className="Place__line">{" "}</span>
+                    <span className="Place__line">{" "}</span>
+          <span className="Place__line">{" "}</span>
+          <span className="Place__line">{" "}</span>
+                    <span className="Place__line">{" "}</span>
+          <span className="Place__line">{" "}</span>
           <span className="Place__line">
             {revealLink('manger', 'manger')}
             <span className="Place__comma">,</span>

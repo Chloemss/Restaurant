@@ -1,32 +1,44 @@
 /* ═══════════════════════════════════════════
    Place — "un lieu pour manger, jouer…"
-   Fond beige · vidéo plein-section au hover
+   Fond lin · vidéo plein-section au hover
 ═══════════════════════════════════════════ */
 
 .Place.is--beige {
   position: relative;
   overflow: hidden;
   background: var(--cream);
-  padding: 6rem 2rem 12rem;
+  padding: 0 2rem;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
 }
 
 .Place__container {
   position: relative;
-  z-index: 2; /* au-dessus du fond vidéo */
+  z-index: 2;
   max-width: 1100px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-/* ── Icône cheval ── */
+/* ── Icône / label ── */
 .Place__icon {
   display: block;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
   font-style: normal;
-  color: var(--green);
+  color: var(--amber);
+  font-family: var(--label-family);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
   transition: color 0.5s ease;
 }
 .Place.is--reveal .Place__icon {
-  color: rgba(255,255,255,0.7);
+  color: rgba(255,255,255,0.55);
 }
 
 /* ════════════════════════════════════
@@ -39,7 +51,6 @@
   pointer-events: none;
 }
 
-/* Vidéos en crossfade */
 .Place__bg-video {
   position: absolute;
   inset: 0;
@@ -47,19 +58,18 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 0.55s ease;
+  transition: opacity 0.6s ease;
 }
 .Place__bg-video.is--active {
   opacity: 1;
 }
 
-/* Overlay sombre pour garder le texte lisible */
 .Place__bg-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(2, 11, 10, 0.52);
+  background: rgba(5,12,20,0.55);
   opacity: 0;
-  transition: opacity 0.55s ease;
+  transition: opacity 0.6s ease;
 }
 .Place.is--reveal .Place__bg-overlay {
   opacity: 1;
@@ -68,15 +78,15 @@
 /* ── Texte principal ── */
 .Place__content {
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 8vw, 7rem);
+  font-size: clamp(3rem, 7.5vw, 7rem);
   text-transform: uppercase;
   color: var(--red);
-  line-height: 1.05;
+  line-height: 1.02;
   letter-spacing: 0.01em;
   transition: color 0.45s ease;
+  text-align: center;
 }
 
-/* Texte passe en blanc quand la vidéo est visible */
 .Place.is--reveal .Place__content {
   color: var(--white);
 }
@@ -94,7 +104,6 @@
   cursor: pointer;
 }
 
-/* Soulignement animé */
 .Place__reveal-link::after {
   content: '';
   position: absolute;
@@ -105,13 +114,12 @@
   background: currentColor;
   transform-origin: left;
   transform: scaleX(0);
-  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  transition: transform 0.45s var(--ease-out-expo);
 }
 .Place__reveal-link.is--active::after {
   transform: scaleX(1);
 }
 
-/* Mot survolé → amber pour le distinguer des autres */
 .Place.is--reveal .Place__reveal-link.is--active {
   color: var(--amber);
 }
@@ -122,9 +130,9 @@
 
 /* ── Responsive ── */
 @media (max-width: 1024px) {
-  .Place__content { font-size: clamp(2.8rem, 7vw, 5.5rem); }
+  .Place__content { font-size: clamp(2.6rem, 6.5vw, 5rem); }
 }
 
 @media (max-width: 768px) {
-  .Place.is--beige { padding: 4rem 1.5rem 8rem; }
+  .Place.is--beige { padding: 0 1.5rem; min-height: 70vh; }
 }

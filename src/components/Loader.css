@@ -1,22 +1,21 @@
-/* fond uni vert – exactement comme luckyfolks.fr */
 .Loader {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--green);          /* couleur exacte du vrai site */
+  background: var(--black);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   transition:
-    transform 0.65s cubic-bezier(0.76, 0, 0.24, 1),
-    opacity   0.5s  cubic-bezier(0.76, 0, 0.24, 1);
+    transform 0.75s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity   0.55s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .Loader--leaving {
   transform:      translateY(-100%);
   opacity:        0;
-  pointer-events: none; /* laisse passer les clics pendant l'animation de sortie */
+  pointer-events: none;
 }
 
 .Loader__inner {

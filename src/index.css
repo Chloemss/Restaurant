@@ -1,32 +1,22 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  /* ── Palette Minuit & Champagne ── */
-  /* --green:      #0e1628;
-  --green-dark: #060d1a;
-  --black:      #08111e;
-  --amber:      #e8d5a3;
-  --red:        #c8a96e;
-  --red-dark:   #a88d56;
-  --cream:      #f5f0e8;
-  --cream-alt:  #ede8e0;
-  --white:      #ffffff; */
-  --green:      #0e1628;   /* marine profond  */
---green-dark: #060d1a;   /* nuit absolue    */
---black:      #08111e;   /* encre marine    */
---amber:      #e8d5a3;   /* ivoire doré     */
---red:        #c8a96e;   /* champagne doré  */
---red-dark:   #a88d56;   /* or bruni        */
---cream:      #f5f0e8;   /* ivoire chaud    */
---cream-alt:  #ede8e0;   /* lin doux        */
---white:      #ffffff;
-
+  /* ── Palette Encre & Or ── */
+  --green:      #0f1923;   /* bleu nuit — fonds sombres */
+  --green-dark: #080f18;
+  --black:      #050c14;
+  --amber:      #c9a96e;   /* or cuivré — accent principal */
+  --red:        #1d3045;   /* bleu pétrole — footer, titres cream */
+  --red-dark:   #122038;
+  --cream:      #f4ece0;   /* lin naturel — fonds clairs */
+  --cream-alt:  #ece3d4;
+  --white:      #ffffff;
 
   /* ── Typographie ── */
-  --font-display: 'Righteous', sans-serif;   /* ≈ Motter Corpus Std – arrondi, rétro */
-  --font-script:  'Sacramento', cursive;      /* ≈ Always In My Heart */
-  --font-mono:    'Space Mono', monospace;    /* ≈ GT Pressura Mono */
-  --font-body:    'DM Sans', sans-serif;      /* ≈ Pangram */
+  --font-display: 'Righteous', sans-serif;
+  --font-script:  'Sacramento', cursive;
+  --font-mono:    'Space Mono', monospace;
+  --font-body:    'DM Sans', sans-serif;
 
   --nav-height: 80px;
 
@@ -36,9 +26,32 @@
   --label-weight:  600;
   --label-spacing: 0.16em;
 
-  --body-size:     0.9rem;
-  --body-line:     1.8;
+  --body-size:     0.92rem;
+  --body-line:     1.85;
+
+  /* ── Easing tokens ── */
+  --ease-out-expo:  cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out:    cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* ── Sélection ── */
+::selection {
+  background: var(--amber);
+  color: var(--black);
+}
+
+/* ── Focus ── */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.35); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--amber); }
 
 html { scroll-behavior: smooth; }
 
@@ -47,6 +60,9 @@ body {
   background: var(--black);
   color: var(--white);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 body.is-loading { overflow: hidden; }
 
@@ -56,6 +72,6 @@ button { cursor: pointer; border: none; font-family: var(--font-body); }
 
 .site {
   opacity: 0;
-  transition: opacity 0.7s ease 0.1s;
+  transition: opacity 0.9s var(--ease-out-expo) 0.1s;
 }
 .site--visible { opacity: 1; }

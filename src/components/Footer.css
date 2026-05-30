@@ -1,8 +1,18 @@
-/* Footer sombre — élégant, contraste avec la section rouge Reservation */
+/* Footer — bleu pétrole profond */
 .Footer {
   background: var(--red);
-  padding: 5rem 2rem 2rem;
+  padding: 6rem 2rem 2.5rem;
   position: relative;
+}
+
+/* Trait or en haut */
+.Footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  opacity: 0.35;
 }
 
 .Footer__inner {
@@ -12,7 +22,7 @@
   grid-template-columns: 1fr 1fr 1fr auto;
   gap: 3rem;
   padding-bottom: 4rem;
-  border-bottom: 1px solid rgba(255,255,255,0.15);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
   align-items: start;
 }
 
@@ -38,20 +48,20 @@
   font-weight: var(--label-weight);
   letter-spacing: var(--label-spacing);
   text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
-  margin-top: 6px;
+  color: rgba(255,255,255,0.28);
+  margin-top: 8px;
 }
 
 /* Adresse */
 .Footer__infos {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 0.9rem;
 }
 .Footer__address {
   font-style: normal;
   font-size: var(--body-size);
-  color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.45);
   line-height: var(--body-line);
 }
 .Footer__phone {
@@ -60,12 +70,12 @@
   font-size: 1.4rem;
   color: var(--amber);
   letter-spacing: 0.04em;
-  transition: opacity 0.2s;
+  transition: opacity 0.2s ease;
 }
 .Footer__phone:hover { opacity: 0.75; }
 .Footer__hours {
   font-size: var(--body-size);
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.35);
   line-height: var(--body-line);
 }
 
@@ -73,20 +83,24 @@
 .Footer__links {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.7rem;
 }
 .Footer__links a {
   font-size: var(--body-size);
-  color: rgba(255,255,255,0.55);
-  transition: color 0.2s;
+  color: rgba(255,255,255,0.45);
+  transition: color 0.2s ease, padding-left 0.2s var(--ease-out-expo);
   font-weight: 500;
+  display: block;
 }
-.Footer__links a:hover { color: var(--amber); }
+.Footer__links a:hover {
+  color: var(--amber);
+  padding-left: 4px;
+}
 
 /* Réseaux sociaux */
 .Footer__socials {
   display: flex;
-  gap: 0.8rem;
+  gap: 0.7rem;
   align-items: flex-start;
 }
 .Footer__socials a {
@@ -96,28 +110,32 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.12);
-  color: var(--white);
-  transition: background 0.2s, transform 0.2s;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.6);
+  transition: background 0.25s ease, border-color 0.25s ease,
+              color 0.25s ease, transform 0.25s var(--ease-out-expo);
 }
 .Footer__socials a:hover {
-  background: rgba(255,255,255,0.25);
-  transform: translateY(-2px);
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--black);
+  transform: translateY(-3px);
 }
 
 /* Barre de bas */
 .Footer__bottom {
   max-width: 1100px;
   margin: 0 auto;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 1.8rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   font-size: var(--label-size);
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.22);
   flex-wrap: wrap;
+  letter-spacing: 0.05em;
 }
 .Footer__bottom-links {
   display: flex;
@@ -125,10 +143,10 @@
   gap: 0.5rem;
 }
 .Footer__bottom-links a {
-  color: rgba(255,255,255,0.35);
-  transition: color 0.2s;
+  color: rgba(255,255,255,0.28);
+  transition: color 0.2s ease;
 }
-.Footer__bottom-links a:hover { color: rgba(255,255,255,0.7); }
+.Footer__bottom-links a:hover { color: rgba(255,255,255,0.6); }
 
 @media (max-width: 900px) {
   .Footer__inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; }

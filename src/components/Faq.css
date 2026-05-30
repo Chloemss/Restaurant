@@ -1,19 +1,19 @@
 /* ═══════════════════════════════════════════
    FAQ — accordion moderne
-   Fond crème · textes sombres · accents rouge
+   Fond crème · accents bleu pétrole & or
 ═══════════════════════════════════════════ */
 
 .Faq {
   background: var(--cream);
-  padding: 7rem 2rem 8rem;
+  padding: 8rem 2rem 9rem;
 }
 
 .Faq__inner {
   max-width: 1100px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 6rem;
+  grid-template-columns: 300px 1fr;
+  gap: 7rem;
   align-items: start;
 }
 
@@ -23,7 +23,7 @@
   top: 6rem;
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  gap: 1.5rem;
 }
 
 .Faq__label {
@@ -32,25 +32,25 @@
   font-weight: var(--label-weight);
   letter-spacing: var(--label-spacing);
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--amber);
 }
 
 .Faq__title {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6vw, 2.5rem);
+  font-size: clamp(3rem, 5.5vw, 2.5rem);
   color: var(--red);
   font-weight: 400;
   text-transform: uppercase;
-  line-height: 0.95;
+  line-height: 0.92;
   letter-spacing: 0.01em;
 }
 
 .Faq__intro {
   font-family: var(--font-body);
   font-size: var(--body-size);
-  color: rgba(2,11,10,0.5);
+  color: rgba(15,25,35,0.48);
   line-height: var(--body-line);
-  max-width: 240px;
+  max-width: 220px;
 }
 
 .Faq__cta {
@@ -58,7 +58,7 @@
   align-items: center;
   gap: 0.4rem;
   width: fit-content;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
   font-family: var(--label-family);
   font-size: var(--label-size);
   font-weight: var(--label-weight);
@@ -66,13 +66,13 @@
   text-transform: uppercase;
   text-decoration: none;
   color: var(--red);
-  border-bottom: 1px solid rgba(194,60,72,0.35);
+  border-bottom: 1px solid rgba(29,48,69,0.25);
   padding-bottom: 0.2rem;
   transition: border-color 0.2s ease, opacity 0.2s ease;
 }
 .Faq__cta:hover {
   border-color: var(--red);
-  opacity: 0.7;
+  opacity: 0.65;
 }
 
 /* ── Liste accordion ── */
@@ -83,10 +83,10 @@
 
 /* ── Item ── */
 .Faq__item {
-  border-top: 1px solid rgba(2,11,10,0.10);
+  border-top: 1px solid rgba(15,25,35,0.08);
 }
 .Faq__item:last-child {
-  border-bottom: 1px solid rgba(2,11,10,0.10);
+  border-bottom: 1px solid rgba(15,25,35,0.08);
 }
 
 /* ── Bouton question ── */
@@ -96,21 +96,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 1.6rem 0;
+  padding: 1.7rem 0;
   background: none;
   border: none;
   cursor: pointer;
   text-align: left;
   transition: opacity 0.2s ease;
 }
-.Faq__question:hover { opacity: 0.65; }
+.Faq__question:hover { opacity: 0.6; }
 
 .Faq__question span:first-child {
   font-family: var(--font-body);
-  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  font-size: clamp(0.92rem, 1.3vw, 1.05rem);
   font-weight: 600;
   color: var(--black);
-  line-height: 1.4;
+  line-height: 1.45;
   transition: color 0.25s ease;
 }
 
@@ -120,7 +120,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1.5px solid rgba(2,11,10,0.2);
+  border: 1.5px solid rgba(15,25,35,0.15);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -128,19 +128,23 @@
   color: var(--black);
   font-family: var(--font-mono);
   line-height: 1;
-  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+  transition: border-color 0.3s ease,
+              background 0.3s ease,
+              color 0.3s ease,
+              transform 0.3s var(--ease-in-out);
 }
 .Faq__item.is--open .Faq__icon {
   background: var(--red);
   border-color: var(--red);
   color: var(--white);
+  transform: rotate(180deg);
 }
 
 /* ── Réponse — grid trick pour transition fluide ── */
 .Faq__answer-wrap {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: grid-template-rows 0.42s var(--ease-in-out);
 }
 .Faq__item.is--open .Faq__answer-wrap {
   grid-template-rows: 1fr;
@@ -153,12 +157,12 @@
 .Faq__answer p {
   font-family: var(--font-body);
   font-size: var(--body-size);
-  color: rgba(2,11,10,0.55);
+  color: rgba(15,25,35,0.52);
   line-height: var(--body-line);
-  padding-bottom: 1.6rem;
+  padding-bottom: 1.8rem;
 }
 
-/* Question ouverte → rouge */
+/* Question ouverte */
 .Faq__item.is--open .Faq__question span:first-child {
   color: var(--red);
 }
@@ -177,5 +181,5 @@
 
 @media (max-width: 600px) {
   .Faq { padding: 5rem 1.5rem 6rem; }
-  .Faq__question { padding: 1.3rem 0; }
+  .Faq__question { padding: 1.4rem 0; }
 }
