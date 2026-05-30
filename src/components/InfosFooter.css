@@ -1,5 +1,5 @@
 .Infos {
-  background: #235c47;
+  background: var(--green);
   padding: 6rem 2rem;
 }
 
@@ -30,14 +30,14 @@
 
 /* Happy Hour */
 .Infos__block--hh {
-  background: #eba13d;
+  background: var(--amber);
 }
 .Infos__block--hh .Infos__block-tag { color: rgba(2,11,10,0.5); }
 
 .Infos__block-big {
   font-family: var(--font-display);
   font-size: clamp(4rem, 8vw, 7rem);
-  color: #020b0a;
+  color: var(--black);
   line-height: 1;
 }
 .Infos__block-detail {
@@ -94,7 +94,7 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  color: #eba13d;
+  color: var(--amber);
   text-transform: uppercase;
   text-decoration: underline;
   text-underline-offset: 4px;

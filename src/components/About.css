@@ -110,7 +110,7 @@
 }
 
 .About__marquee-star {
-  color: #ffffff;
+  color: var(--white);
   opacity: 0.6;
 }
 

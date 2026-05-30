@@ -4,7 +4,7 @@
 ═══════════════════════════════════════════ */
 
 .Menu {
-  background: #f5ece7;
+  background: var(--cream-alt);
   position: relative;
   overflow: hidden;
 }
@@ -41,19 +41,19 @@
 }
 
 .Menu__tab--red.is--active,
-.Menu__tab--red:hover   { color: #c23c48; }
+.Menu__tab--red:hover   { color: var(--red); }
 .Menu__tab--red.is--active::after,
-.Menu__tab--red:hover::after   { background: #c23c48; transform: scaleX(1); }
+.Menu__tab--red:hover::after   { background: var(--red); transform: scaleX(1); }
 
 .Menu__tab--amber.is--active,
-.Menu__tab--amber:hover { color: #eba13d; }
+.Menu__tab--amber:hover { color: var(--amber); }
 .Menu__tab--amber.is--active::after,
-.Menu__tab--amber:hover::after { background: #eba13d; transform: scaleX(1); }
+.Menu__tab--amber:hover::after { background: var(--amber); transform: scaleX(1); }
 
 .Menu__tab--green.is--active,
-.Menu__tab--green:hover { color: #235c47; }
+.Menu__tab--green:hover { color: var(--green); }
 .Menu__tab--green.is--active::after,
-.Menu__tab--green:hover::after { background: #235c47; transform: scaleX(1); }
+.Menu__tab--green:hover::after { background: var(--green); transform: scaleX(1); }
 
 /* ── Corps principal ── */
 .Menu__body {
@@ -85,9 +85,9 @@
   text-transform: uppercase;
   margin-bottom: 3rem;
 }
-.Menu__cat-title--red   { color: #c23c48; }
-.Menu__cat-title--amber { color: #eba13d; }
-.Menu__cat-title--green { color: #235c47; }
+.Menu__cat-title--red   { color: var(--red); }
+.Menu__cat-title--amber { color: var(--amber); }
+.Menu__cat-title--green { color: var(--green); }
 
 /* ── Item / plat ── */
 .Menu__dish {
@@ -106,7 +106,7 @@
 .Menu__dish-name {
   font-family: var(--font-display);
   font-size: clamp(1rem, 1.5vw, 1.2rem);
-  color: #020b0a;
+  color: var(--black);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   flex-shrink: 0;
@@ -127,7 +127,7 @@
 .Menu__dish-price {
   font-family: var(--font-display);
   font-size: clamp(1rem, 1.5vw, 1.2rem);
-  color: #020b0a;
+  color: var(--black);
   letter-spacing: 0.04em;
   flex-shrink: 0;
 }
@@ -156,12 +156,12 @@
 }
 .Menu__pill--badge {
   background: rgba(194,60,72,0.1);
-  color: #c23c48;
+  color: var(--red);
   border: 1px solid rgba(194,60,72,0.25);
 }
 .Menu__pill--vege {
   background: rgba(35,92,71,0.1);
-  color: #235c47;
+  color: var(--green);
   border: 1px solid rgba(35,92,71,0.2);
 }
 
@@ -174,9 +174,9 @@
 }
 
 /* Couleur des icônes selon catégorie */
-.Menu__dish-allergens--red   { color: #c23c48; }
-.Menu__dish-allergens--amber { color: #eba13d; }
-.Menu__dish-allergens--green { color: #235c47; }
+.Menu__dish-allergens--red   { color: var(--red); }
+.Menu__dish-allergens--amber { color: var(--amber); }
+.Menu__dish-allergens--green { color: var(--green); }
 
 .Menu__allergen {
   display: inline-flex;
@@ -225,9 +225,9 @@
   text-transform: uppercase;
   letter-spacing: -0.02em;
 }
-.Menu__deco-letter--red   { color: #c23c48; }
-.Menu__deco-letter--amber { color: #eba13d; }
-.Menu__deco-letter--green { color: #235c47; }
+.Menu__deco-letter--red   { color: var(--red); }
+.Menu__deco-letter--amber { color: var(--amber); }
+.Menu__deco-letter--green { color: var(--green); }
 
 .Menu__deco-word {
   font-family: var(--font-script);
@@ -235,9 +235,9 @@
   margin-top: 0.5rem;
   opacity: 0.5;
 }
-.Menu__deco-word--red   { color: #c23c48; }
-.Menu__deco-word--amber { color: #eba13d; }
-.Menu__deco-word--green { color: #235c47; }
+.Menu__deco-word--red   { color: var(--red); }
+.Menu__deco-word--amber { color: var(--amber); }
+.Menu__deco-word--green { color: var(--green); }
 
 /* ── Légende ── */
 .Menu__legend {

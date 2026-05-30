@@ -1,16 +1,26 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  /* ── Palette exacte luckyfolks.fr ── */
-  --green:      #235c47;
-  --green-dark: #003b2d;
-  --black:      #020b0a;
-  --amber:      #eba13d;
-  --red:        #c23c48;
-  --red-dark:   #b42638;
-  --cream:      #efe1d9;
-  --cream-alt:  #f5ece7;
-  --white:      #ffffff;
+  /* ── Palette Minuit & Champagne ── */
+  /* --green:      #0e1628;
+  --green-dark: #060d1a;
+  --black:      #08111e;
+  --amber:      #e8d5a3;
+  --red:        #c8a96e;
+  --red-dark:   #a88d56;
+  --cream:      #f5f0e8;
+  --cream-alt:  #ede8e0;
+  --white:      #ffffff; */
+  --green:      #0e1628;   /* marine profond  */
+--green-dark: #060d1a;   /* nuit absolue    */
+--black:      #08111e;   /* encre marine    */
+--amber:      #e8d5a3;   /* ivoire doré     */
+--red:        #c8a96e;   /* champagne doré  */
+--red-dark:   #a88d56;   /* or bruni        */
+--cream:      #f5f0e8;   /* ivoire chaud    */
+--cream-alt:  #ede8e0;   /* lin doux        */
+--white:      #ffffff;
+
 
   /* ── Typographie ── */
   --font-display: 'Righteous', sans-serif;   /* ≈ Motter Corpus Std – arrondi, rétro */

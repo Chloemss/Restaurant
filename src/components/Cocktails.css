@@ -50,7 +50,7 @@
 }
 
 .Cocktails__title span {
-  color: #eba13d;
+  color: var(--amber);
 }
 
 /* ══════════════════════════════════════════
@@ -96,7 +96,7 @@
 }
 
 .Cocktails__item.is--active .Cocktails__item-num {
-  color: var(--accent, #eba13d);
+  color: var(--accent, var(--amber));
 }
 
 /* Centre : nom + description */
@@ -119,7 +119,7 @@
 }
 
 .Cocktails__item.is--active .Cocktails__item-name {
-  color: var(--accent, #eba13d);
+  color: var(--accent, var(--amber));
 }
 
 .Cocktails__item-desc {
@@ -146,7 +146,7 @@
   font-size: 0.5rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #eba13d;
+  color: var(--amber);
   border: 1px solid rgba(235,161,61,0.35);
   padding: 0.15rem 0.5rem;
   border-radius: 2px;
@@ -160,7 +160,7 @@
 }
 
 .Cocktails__item.is--active .Cocktails__item-price {
-  color: var(--accent, #eba13d);
+  color: var(--accent, var(--amber));
 }
 
 /* ══════════════════════════════════════════
@@ -259,10 +259,10 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle 65px at 14% 22%, var(--accent, #eba13d) 0%, transparent 68%),
-    radial-gradient(circle 42px at 80% 16%, var(--accent, #eba13d) 0%, transparent 68%),
-    radial-gradient(circle 32px at 88% 70%, var(--accent, #eba13d) 0%, transparent 68%),
-    radial-gradient(circle 50px at 28% 82%, var(--accent, #eba13d) 0%, transparent 68%);
+    radial-gradient(circle 65px at 14% 22%, var(--accent, var(--amber)) 0%, transparent 68%),
+    radial-gradient(circle 42px at 80% 16%, var(--accent, var(--amber)) 0%, transparent 68%),
+    radial-gradient(circle 32px at 88% 70%, var(--accent, var(--amber)) 0%, transparent 68%),
+    radial-gradient(circle 50px at 28% 82%, var(--accent, var(--amber)) 0%, transparent 68%);
   opacity: 0.13;
   mix-blend-mode: screen;
 }

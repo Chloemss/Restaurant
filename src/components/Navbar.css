@@ -35,8 +35,8 @@
   letter-spacing: 0.1em;
   line-height: 0.92;
 }
-.Header__logo-lucky { color: #eba13d; }
-.Header__logo-folks { color: #ffffff; }
+.Header__logo-lucky { color: var(--amber); }
+.Header__logo-folks { color: var(--white); }
 .Header__logo-tag {
   font-family: var(--font-mono);
   font-size: 0.42rem;
@@ -61,7 +61,7 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
-  background: #eba13d;
+  background: var(--amber);
   padding: 10px 11px;
   border-radius: 4px;
   cursor: pointer;
@@ -72,7 +72,7 @@
 .Header__burger span {
   display: block;
   width: 20px; height: 2px;
-  background: #020b0a;
+  background: var(--black);
   border-radius: 2px;
   transition: transform 0.3s, opacity 0.3s;
 }
@@ -102,7 +102,7 @@
   top: 0; right: 0;
   width: min(400px, 100vw);
   height: 100%;
-  background: #235c47;
+  background: var(--green);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -125,7 +125,7 @@
   transition: color 0.2s;
   font-family: var(--font-body);
 }
-.Menu__close:hover { color: #eba13d; }
+.Menu__close:hover { color: var(--amber); }
 
 .Menu__list {
   list-style: none;
@@ -144,7 +144,7 @@
   line-height: 1.25;
   padding: 0.15rem 0;
 }
-.Menu__list a:hover { color: #eba13d; padding-left: 6px; }
+.Menu__list a:hover { color: var(--amber); padding-left: 6px; }
 
 .Menu__socials {
   display: flex;
@@ -162,7 +162,7 @@
   color: rgba(255,255,255,0.7);
   transition: background 0.2s, color 0.2s;
 }
-.Menu__socials a:hover { background: #eba13d; color: #020b0a; }
+.Menu__socials a:hover { background: var(--amber); color: var(--black); }
 
 @media (max-width: 480px) {
   .Header { padding: 0 1rem; }

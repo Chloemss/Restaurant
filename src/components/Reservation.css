@@ -1,6 +1,6 @@
 /* ── Reservation — fond rouge ── */
 .Reservation.is--red {
-  background: #c23c48;
+  background: var(--red);
   padding-bottom: 60px;
   position: relative;
 }
@@ -102,7 +102,7 @@
   color: rgba(255,255,255,0.65);
   transition: color 0.2s;
 }
-.ReservationPanel__close:hover { color: #eba13d; }
+.ReservationPanel__close:hover { color: var(--amber); }
 
 .ReservationPanel__cross {
   display: block;
@@ -141,12 +141,12 @@
 }
 
 .ReservationPanel__block--eat {
-  background: #ffffff;
-  color: #020b0a;
+  background: var(--white);
+  color: var(--black);
 }
 .ReservationPanel__block--play {
-  background: #ffffff;
-  color: #eba13d;
+  background: var(--white);
+  color: var(--amber);
 }
 
 /* ── Photo de fond ── */
@@ -185,7 +185,7 @@
   opacity: 0.75;
 }
 .ReservationPanel__block--play .ReservationPanel__color-overlay {
-  background: #235c47;
+  background: var(--green);
   opacity: 0.75;
 }
 .ReservationPanel__block--eat:hover  .ReservationPanel__color-overlay { opacity: 0.45; }
@@ -210,7 +210,7 @@
   line-height: 1.2;
   color: inherit;
 }
-.ReservationPanel__block--eat h3 { color: #020b0a; }
+.ReservationPanel__block--eat h3 { color: var(--black); }
 
 .ReservationPanel__btn {
   display: inline-flex;
@@ -228,8 +228,8 @@
   transition: background 0.25s, color 0.25s;
 }
 .ReservationPanel__btn.is--red {
-  background: #c23c48;
-  border-color: #c23c48;
+  background: var(--red);
+  border-color: var(--red);
   color: #fff;
 }
 .ReservationPanel__btn.is--red:hover {
@@ -238,12 +238,12 @@
 }
 .ReservationPanel__block--play .ReservationPanel__btn {
   background: transparent;
-  border-color: #eba13d;
-  color: #eba13d;
+  border-color: var(--amber);
+  color: var(--amber);
 }
 .ReservationPanel__block--play .ReservationPanel__btn:hover {
-  background: #eba13d;
-  color: #020b0a;
+  background: var(--amber);
+  color: var(--black);
 }
 
 .ReservationPanel__legend {

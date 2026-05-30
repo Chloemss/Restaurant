@@ -79,7 +79,7 @@
   inset: 0;
   background:
     radial-gradient(ellipse 80% 60% at 50% 50%, rgba(35,92,71,0.6) 0%, rgba(0,59,45,0.8) 60%, rgba(2,11,10,0.95) 100%),
-    #003b2d;
+    var(--green-dark);
 }
 
 /* "Surprenante" — grand mot ambre */

@@ -65,8 +65,8 @@ export default function App() {
           />
           <Place />
           <Faq />
-          <Visit />
         </main>
+          <Visit />
         <Footer />
       </div>
     </>
