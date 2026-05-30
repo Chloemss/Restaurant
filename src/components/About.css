@@ -1,8 +1,8 @@
-/* ── About — fond rouge, plein écran ── */
+/* ── About — fond vert ── */
 .About.is--red {
-  background: var(--red);
+  background: var(--green);
   min-height: 100vh;
-  padding: 7rem 2rem 0;
+  padding: 7rem 2rem 5rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -31,11 +31,11 @@
 
 .About__content p {
   font-size: var(--body-size);
-  color: rgba(255,255,255,0.75);
+  color: rgba(255,255,255,0.7);
   line-height: var(--body-line);
 }
 .About__content strong {
-  color: var(--white);
+  color: var(--amber);
   font-weight: 600;
 }
 
@@ -120,84 +120,183 @@
 }
 
 /* ══════════════════════════════════════
-   Trois piliers vidéo (Manger/Jouer/Boire)
+   Bottom : info panel + grille photos
 ══════════════════════════════════════ */
-.About__pillars {
+.About__bottom {
   display: flex;
-  flex: 1;           /* remplit l'espace restant jusqu'au bas de 100vh */
-  min-height: 38vh;
-  gap: 2px;
+  min-height: 45vh;
   overflow: hidden;
+  border-radius: 8px;
+  margin: 0 0 0 0;
 }
 
-.About__pillar {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
-  cursor: default;
-  transition: flex 0.65s cubic-bezier(0.36, 0.33, 0, 1);
-}
-
-@media (hover: hover) {
-  .About__pillar:hover { flex: 2; }
-}
-
-/* Vidéo plein pilier */
-.About__pillar-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.06);
-  transition: transform 0.9s cubic-bezier(0.19, 1, 0.22, 1);
-}
-
-.About__pillar:hover .About__pillar-video {
-  transform: scale(1);
-}
-
-/* Overlay sombre */
-.About__pillar-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(2,11,10,0.55);
-  transition: background 0.65s ease;
-}
-
-.About__pillar:hover .About__pillar-overlay {
-  background: rgba(2,11,10,0.2);
-}
-
-/* Texte bas-gauche */
-.About__pillar-text {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 1.8rem 2rem;
+/* ── Panneau info gauche ── */
+.About__info {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  justify-content: center;
+  gap: 2.2rem;
+  padding: 3rem 3.5rem 3rem 2rem;
+  width: 36%;
+  flex-shrink: 0;
+  background: rgba(0,0,0,0.32);
+  border-right: 1px solid rgba(255,255,255,0.12);
 }
 
-.About__pillar-num {
+/* ── Localisation ── */
+.About__location {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+/* GPS dot + anneaux pulse */
+.About__location-pin {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 0.3rem;
+}
+
+.About__location-dot {
+  position: relative;
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: var(--amber);
+  border-radius: 50%;
+}
+.About__location-dot::before,
+.About__location-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.About__location-dot::before {
+  animation: locPulse 2.2s ease-out infinite;
+}
+.About__location-dot::after {
+  animation: locPulse 2.2s ease-out 0.9s infinite;
+}
+@keyframes locPulse {
+  0%   { transform: scale(1);   opacity: 0.55; }
+  100% { transform: scale(4);   opacity: 0;    }
+}
+
+.About__location-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.About__location-label {
   font-family: var(--label-family);
   font-size: var(--label-size);
   font-weight: var(--label-weight);
   letter-spacing: var(--label-spacing);
   text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+.About__location-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  font-weight: 400;
+  color: var(--amber);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.About__location-coords {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   color: rgba(255,255,255,0.45);
+  letter-spacing: 0.1em;
+  margin-top: 0.1rem;
 }
 
-.About__pillar-label {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3vw, 3rem);
-  font-weight: 400;
-  color: var(--white);
+/* ── Séparateur ── */
+.About__divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.18);
+}
+
+/* ── Horaires ── */
+.About__hours {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.About__hours-title {
+  font-family: var(--label-family);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
   text-transform: uppercase;
+  color: var(--amber);
+}
+.About__hours-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.About__hours-days {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  color: var(--white);
   letter-spacing: 0.04em;
-  line-height: 1;
+  text-transform: uppercase;
+}
+.About__hours-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.About__hours-slots span {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: rgba(255,255,255,0.72);
+  letter-spacing: 0.02em;
+}
+.About__hours-note {
+  font-family: var(--label-family);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ── Grille photos ── */
+.About__images {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--black);
+  overflow: hidden;
+}
+
+.About__img-wrap {
+  overflow: hidden;
+  position: relative;
+}
+
+.About__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.07);
+  transition: transform 0.95s cubic-bezier(0.19, 1, 0.22, 1);
+  display: block;
+}
+
+.About__img-wrap:hover .About__img {
+  transform: scale(1);
 }
 
 /* ══════════════
@@ -211,15 +310,19 @@
   }
   .About.is--red { padding: 5rem 1.5rem 0; }
   .About__marquee { animation-duration: 20s; }
-  .About__pillars { min-height: 45vh; }
+  .About__bottom { flex-direction: column; }
+  .About__info {
+    width: 100%;
+    padding: 2.5rem 1.5rem;
+    border-right: none;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .About__images { min-height: 35vh; }
 }
 
 @media (max-width: 600px) {
   .About__marquee-run { font-size: 3rem; }
   .About__marquee { animation-duration: 15s; }
-  .About__pillars {
-    flex-direction: column;
-    min-height: auto;
-  }
-  .About__pillar { min-height: 30vw; }
+  .About__images { grid-template-columns: repeat(2, 1fr); }
+  .About__img-wrap:last-child { display: none; }
 }

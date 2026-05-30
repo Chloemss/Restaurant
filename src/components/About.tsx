@@ -1,9 +1,9 @@
 import './About.css'
 
-const PILLARS = [
-  { num: '01', label: 'Manger', video: '/videos/hotel.mp4'      },
-  { num: '02', label: 'Jouer',  video: '/videos/restaurant.mp4' },
-  { num: '03', label: 'Boire',  video: '/videos/cocktail.mp4'   },
+const IMAGES = [
+  { src: '/ovisconte.jpg',  alt: 'Cocktails chez Lucky Folks' },
+  { src: '/terrasse.jpg',  alt: 'Ambiance Lucky Folks'       },
+  { src: '/room.jpg',    alt: 'Lucky Folks restaurant'     },
 ]
 
 export default function About() {
@@ -33,7 +33,7 @@ export default function About() {
       </div>
 
       {/* ── Marquee animé ── */}
-      <div className="About__strip" aria-hidden="true">
+      {/* <div className="About__strip" aria-hidden="true">
         <div className="About__marquee-tilt">
           <div className="About__marquee">
             {[0, 1].map(i => (
@@ -46,27 +46,52 @@ export default function About() {
             ))}
           </div>
         </div>
-      </div>
+      </div> */}
 
-      {/* ── Trois piliers vidéo ── */}
-      <div className="About__pillars">
-        {PILLARS.map(p => (
-          <div className="About__pillar" key={p.label}>
-            <video
-              className="About__pillar-video"
-              src={p.video}
-              autoPlay
-              muted
-              loop
-              playsInline
-            />
-            <div className="About__pillar-overlay" />
-            <div className="About__pillar-text">
-              <span className="About__pillar-num">{p.num}</span>
-              <span className="About__pillar-label">{p.label}</span>
+      {/* ── Bottom : localisation + horaires + photos ── */}
+      <div className="About__bottom">
+
+        {/* Panneau info gauche */}
+        <div className="About__info">
+
+          {/* Localisation animée */}
+          <div className="About__location">
+            <div className="About__location-pin" aria-hidden="true">
+              <span className="About__location-dot" />
+            </div>
+            <div className="About__location-text">
+              <span className="About__location-label">Au cœur du village</span>
+              <strong className="About__location-name">Villeneuve‑Loubet</strong>
+              <span className="About__location-coords">43°37′N · 7°07′E</span>
             </div>
           </div>
-        ))}
+
+          <div className="About__divider" aria-hidden="true" />
+
+          {/* Horaires */}
+          <div className="About__hours">
+            <span className="About__hours-title">Horaires</span>
+            <div className="About__hours-row">
+              <span className="About__hours-days">Mar → Dim</span>
+              <div className="About__hours-slots">
+                <span>Midi &nbsp;·&nbsp; 12h – 14h30</span>
+                <span>Soir &nbsp;·&nbsp; 19h – 22h30</span>
+              </div>
+            </div>
+            <span className="About__hours-note">Fermé le lundi</span>
+          </div>
+
+        </div>
+
+        {/* Grille photos */}
+        <div className="About__images">
+          {IMAGES.map((img, i) => (
+            <div className="About__img-wrap" key={i}>
+              <img src={img.src} alt={img.alt} className="About__img" />
+            </div>
+          ))}
+        </div>
+
       </div>
 
     </section>

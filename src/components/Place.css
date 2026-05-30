@@ -7,7 +7,7 @@
   position: relative;
   overflow: hidden;
   background: var(--cream);
-  padding: 6rem 2rem 8rem;
+  padding: 6rem 2rem 12rem;
 }
 
 .Place__container {
@@ -126,5 +126,5 @@
 }
 
 @media (max-width: 768px) {
-  .Place.is--beige { padding: 4rem 1.5rem 5rem; }
+  .Place.is--beige { padding: 4rem 1.5rem 8rem; }
 }

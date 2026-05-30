@@ -1,6 +1,6 @@
 /* Footer sombre — élégant, contraste avec la section rouge Reservation */
 .Footer {
-  background: var(--black);
+  background: var(--red);
   padding: 5rem 2rem 2rem;
   position: relative;
 }

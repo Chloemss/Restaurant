@@ -10,6 +10,9 @@ import Cocktails       from './components/Cocktails'
 import MenuVideo       from './components/MenuVideo'
 import Ambiance     from './components/Ambiance'
 import Teambuilding from './components/Teambuilding'
+import Venue        from './components/Venue'
+import Events       from './components/Events'
+import Faq          from './components/Faq'
 import Visit        from './components/Visit'
 import Reservation  from './components/Reservation'
 import Footer       from './components/Footer'
@@ -48,18 +51,21 @@ export default function App() {
           <Hero />
           <About />
           <MenuVideo />
+          {/* <Venue /> */}
           <PageLinks />
+          <Events />
           {/* <Menu /> */}
           {/* <Cocktails /> */}
           {/* <Ambiance /> */}
           {/* <Teambuilding /> */}
-          <Visit />
-          <Place />
           <Reservation
             panelOpen={panelOpen}
             onOpenPanel={openPanel}
             onClosePanel={closePanel}
           />
+          <Place />
+          <Faq />
+          <Visit />
         </main>
         <Footer />
       </div>

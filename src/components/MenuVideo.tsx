@@ -249,7 +249,7 @@ export default function MenuVideo() {
             <div
               className={`Menu__dish${selectedDish === dish.nom ? ' MenuVideo__dish--active' : ''}`}
               key={dish.nom}
-              onMouseEnter={() => enterDish(dish)}
+              onMouseEnter={() => { if (active === 'boire') enterDish(dish) }}
             >
               <div className="Menu__dish-row">
                 <span className={`Menu__dish-name Menu__dish-name--${cat.color}`}>
@@ -323,7 +323,7 @@ export default function MenuVideo() {
               borderRadius: '14px',
               overflow:     'hidden',
               // background:   '#111',
-              opacity:      videoOpen ? 1 : 0,
+              opacity:      (videoOpen && active === 'boire') ? 1 : 0,
               transition:   'opacity 0.4s ease',
               pointerEvents:'none',
               // boxShadow:    '0 8px 32px rgba(0,0,0,0.3)',
