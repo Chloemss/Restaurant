@@ -21,13 +21,14 @@
 /* ── Image de fond ── */
 .PageLink__visual {
   position: absolute;
-  inset: 0;
+  inset: -5%;          /* légèrement plus grand pour cacher le halo du blur */
   z-index: 0;
   background-size: cover;
   background-position: center;
-  transform: scale(1.1);
-  opacity: 0;
-  transition: opacity 0.7s var(--ease-in-out),
+  opacity: 1;
+  filter: blur(18px) brightness(0.55) saturate(0.7);
+  transform: scale(1.05);
+  transition: filter 0.8s var(--ease-out-expo),
               transform 1.2s var(--ease-out-expo);
 }
 
@@ -46,8 +47,8 @@
   z-index: 1;
   transition: opacity 0.7s var(--ease-in-out);
 }
-.PageLink--eat::after  { background: #0d1620; }
-.PageLink--play::after { background: #100f1a; }
+.PageLink--eat::after  { background: rgba(13, 22, 32, 0.45); }
+.PageLink--play::after { background: rgba(16, 15, 26, 0.45); }
 
 /* Grain overlay */
 .PageLink::before {
@@ -119,11 +120,11 @@
   .PageLink:hover { width: 65%; }
 
   .PageLink:hover .PageLink__visual {
-    opacity: 1;
+    filter: blur(0px) brightness(0.75) saturate(1.1);
     transform: scale(1);
   }
 
-  .PageLink:hover::after { opacity: 0.4; }
+  .PageLink:hover::after { opacity: 0.35; }
 
   .PageLink:hover .PageLink__title::after { transform: scaleX(1); }
 

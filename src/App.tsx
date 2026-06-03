@@ -5,17 +5,13 @@ import Hero         from './components/Hero'
 import About        from './components/About'
 import Place        from './components/Place'
 import PageLinks    from './components/PageLinks'
-import Menu            from './components/Menu'
-import Cocktails       from './components/Cocktails'
 import MenuVideo       from './components/MenuVideo'
-import Ambiance     from './components/Ambiance'
-import Teambuilding from './components/Teambuilding'
-import Venue        from './components/Venue'
 import Events       from './components/Events'
 import Faq          from './components/Faq'
 import Visit        from './components/Visit'
 import Reservation  from './components/Reservation'
 import Footer       from './components/Footer'
+import ScrollArrow  from './components/ScrollArrow'
 import './App.css'
 
 export default function App() {
@@ -47,26 +43,22 @@ export default function App() {
 
       <div className={`site${loaded ? ' site--visible' : ''}`}>
         <Navbar onReserve={openPanel} />
+        <ScrollArrow />
         <main>
-          <Hero />
-          <About />
-          <MenuVideo />
-          {/* <Venue /> */}
-          <PageLinks />
-          <Events />
-          {/* <Menu /> */}
-          {/* <Cocktails /> */}
-          {/* <Ambiance /> */}
-          {/* <Teambuilding /> */}
+          <div id="hero">    <Hero />     </div>
+          <div id="about">   <About />    </div>
+          <MenuVideo /> {/* conserve son propre id="carte-video" */}
+          <div id="pagelinks"><PageLinks /></div>
+          <div id="events">  <Events />   </div>
           <Reservation
             panelOpen={panelOpen}
             onOpenPanel={openPanel}
             onClosePanel={closePanel}
-          />
-          <Place />
-          <Faq />
+          />{/* conserve id="reserver" */}
+          <div id="place">   <Place />    </div>
+          <div id="faq">     <Faq />      </div>
+          <div id="visit">   <Visit />    </div>
         </main>
-          <Visit />
         <Footer />
       </div>
     </>

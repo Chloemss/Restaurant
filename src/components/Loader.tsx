@@ -16,8 +16,8 @@ export default function Loader({ onDone }: LoaderProps) {
     <div className={`Loader${leaving ? ' Loader--leaving' : ''}`}>
       <div className="Loader__inner">
         <div className="Loader__logo">
-          <span className="Loader__lucky">Lucky</span>
-          <span className="Loader__folks">Folks</span>
+          <span className="Loader__lucky">Wine</span>
+          <span className="Loader__folks">Bar</span>
         </div>
         <p className="Loader__tag">Eat · Drink · Play</p>
         <div className="Loader__bar">

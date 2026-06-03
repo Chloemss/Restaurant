@@ -72,7 +72,6 @@
 .Events__card {
   flex-shrink: 0;
   width: clamp(270px, 34vw, 380px);
-  scroll-snap-align: start;
   border-radius: 16px;
   overflow: hidden;
   display: flex;
@@ -97,7 +96,6 @@
   overflow: hidden;
 }
 
-/* Image de fond */
 .Events__card-top-img {
   position: absolute;
   inset: 0;
@@ -112,7 +110,6 @@
   transform: scale(1.07);
 }
 
-/* Overlay : dégradé sombre + teinte couleur */
 .Events__card-top::before {
   content: '';
   position: absolute;
@@ -121,7 +118,6 @@
   pointer-events: none;
   transition: opacity 0.5s ease;
 }
-
 .Events__card-top--amber::before {
   background:
     linear-gradient(165deg, rgba(5,12,20,0.1) 0%, rgba(5,12,20,0.72) 100%),
@@ -138,7 +134,6 @@
     rgba(15,25,35,0.3);
 }
 
-/* Badge "Nouveau" */
 .Events__card-new {
   position: relative;
   z-index: 2;
@@ -154,7 +149,6 @@
   border-radius: 999px;
 }
 
-/* Tag catégorie */
 .Events__card-tag {
   position: relative;
   z-index: 2;
@@ -208,7 +202,6 @@
   flex: 1;
 }
 
-/* CTA */
 .Events__card-cta {
   display: inline-flex;
   align-items: center;
@@ -229,7 +222,6 @@
   opacity: 0.88;
   transform: translateX(4px);
 }
-
 .Events__card-cta--amber { background: var(--amber);  color: var(--black); }
 .Events__card-cta--red   { background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.18); }
 .Events__card-cta--green { background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.18); }

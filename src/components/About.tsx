@@ -1,9 +1,9 @@
 import './About.css'
 
 const IMAGES = [
-  { src: '/ovisconte.jpg',  alt: 'Cocktails chez Lucky Folks' },
-  { src: '/terrasse.jpg',  alt: 'Ambiance Lucky Folks'       },
-  { src: '/room.jpg',    alt: 'Lucky Folks restaurant'     },
+  { src: '/terrasse.jpg',  alt: 'Ambiance Wine Bar'       },
+  { src: '/room.jpg',    alt: 'Wine Bar restaurant'     },
+  { src: '/ovisconte.jpg',  alt: 'Cocktails chez Wine Bar' },
 ]
 
 export default function About() {
@@ -14,18 +14,18 @@ export default function About() {
         <div className="About__row">
           {/* Intro gauche */}
           <div className="About__intro">
-            <p>Lucky Folks est une brasserie à jouer, conviviale et ouverte à tous, dans l'esprit fête foraine revisitée.</p>
+            <p>Wine Bar est une brasserie à jouer, conviviale et ouverte à tous, dans l'esprit fête foraine revisitée.</p>
           </div>
 
           {/* Contenu droite */}
           <div className="About__content">
             <p>
-              <strong>LUCKY FOLKS est restaurant-bar à jeux ludique qui s'inspire de l'univers des fêtes foraines à l'ancienne !</strong><br />
+              <strong>WINE BAR est restaurant-bar à jeux ludique qui s'inspire de l'univers des fêtes foraines à l'ancienne !</strong><br />
               Situé à Villeneuve-Loubet, ce lieu de vie original mêle cuisine maison, ambiance chaleureuse et jeux à partager entre amis, en famille ou entre collègues.{' '}
               <strong>Fléchettes, shuffleboard, jeux de société, terrains de pétanque, karaoké privatif, ou tout simplement verre en terrasse…</strong>{' '}
               il y en a pour tous les goûts !<br />
               Côté cuisine, place à la générosité : des plats faits maison, des produits frais, et une carte gourmande préparée par notre équipe.<br />
-              <strong>Venez jouer, manger et vous détendre chez Lucky Folks !</strong>
+              <strong>Venez jouer, manger et vous détendre chez Wine Bar !</strong>
             </p>
           </div>
         </div>

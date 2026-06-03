@@ -8,7 +8,7 @@ export default function Visit() {
       <div className="Visit__map">
         {/* Centré sur 1 Av. de la Libération, 06270 Villeneuve-Loubet */}
         <iframe
-          title="Lucky Folks — carte"
+          title="Wine Bar — carte"
           src="https://www.openstreetmap.org/export/embed.html?bbox=7.100,43.648,7.140,43.668&layer=mapnik&marker=43.658,7.120"
           style={{ border: 0 }}
           loading="lazy"
@@ -21,12 +21,12 @@ export default function Visit() {
 
         {/* Logo texte */}
         <div className="Visit__card-logo">
-          <span className="Visit__card-logo-text">Lucky Folks</span>
+          <span className="Visit__card-logo-text">Wine Bar</span>
         </div>
 
         {/* Nom & adresse */}
         <div className="Visit__card-body">
-          <p className="Visit__card-brand">Lucky Folks</p>
+          <p className="Visit__card-brand">Wine Bar</p>
           <h2 className="Visit__card-city">Villeneuve-<br/>Loubet</h2>
           <address className="Visit__card-address">
             1 Av. de la Libération<br />

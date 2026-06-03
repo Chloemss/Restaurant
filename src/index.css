@@ -53,7 +53,9 @@
 ::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.35); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: var(--font-body);

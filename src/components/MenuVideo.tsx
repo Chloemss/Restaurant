@@ -164,8 +164,8 @@ const CATEGORIES: Category[] = [
       { nom: 'Burger Végétarien',     desc: 'Galette de légumes rôtis, avocat, tomates confites, sauce yaourt',         prix: '14€', vege: true, allergenes: ['gluten','lait','sesame'],                         imgSrc: '/pamplemousse.jpg' },
       { nom: 'Pavé de Saumon',        desc: 'Purée maison, légumes de saison, beurre blanc au citron',                  prix: '18€', allergenes: ['poisson','lait'],                                             imgSrc: '/mojito.jpg' },
       { nom: 'Soupe du Jour',         desc: 'Préparée chaque matin selon l\'arrivage, pain de campagne',                prix: '7€',  vege: true, allergenes: ['gluten','celeri'],                                imgSrc: '/mojito.jpg' },
-      { nom: 'Sticky Toffee Pudding', desc: 'Caramel beurre salé, crème anglaise vanille, glace vanille',              prix: '8€',  badge: 'Coup de cœur', allergenes: ['gluten','lait','oeufs'],               imgSrc: '/mojito.jpg' },
-      { nom: 'Tarte du Moment',       desc: 'Recette du chef — ardoise du jour',                                        prix: '9€',  allergenes: ['gluten','oeufs','lait'],                                      imgSrc: '/mojito.jpg' },
+      // { nom: 'Sticky Toffee Pudding', desc: 'Caramel beurre salé, crème anglaise vanille, glace vanille',              prix: '8€',  badge: 'Coup de cœur', allergenes: ['gluten','lait','oeufs'],               imgSrc: '/mojito.jpg' },
+      // { nom: 'Tarte du Moment',       desc: 'Recette du chef — ardoise du jour',                                        prix: '9€',  allergenes: ['gluten','oeufs','lait'],                                      imgSrc: '/mojito.jpg' },
     ],
   },
   {
@@ -182,7 +182,7 @@ const CATEGORIES: Category[] = [
     ],
   },
   {
-    id: 'snacking', label: 'Snacking', color: 'green',
+    id: 'snack', label: 'Snack', color: 'green',
     items: [
       { nom: 'Frites Maison',   desc: 'Pommes de terre fraîches, sauce au choix',            prix: '4€',  vege: true, allergenes: ['gluten'],                         imgSrc: '/mojito.jpg' },
       { nom: 'Onion Rings',     desc: 'Rondelles d\'oignons panées, sauce ranch',            prix: '5€',  vege: true, allergenes: ['gluten','oeufs','lait'],           imgSrc: '/mojito.jpg' },

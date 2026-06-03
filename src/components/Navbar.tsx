@@ -4,7 +4,7 @@ import './Navbar.css'
 interface NavbarProps { onReserve: () => void }
 
 const NAV = [
-  { label: 'Luckyfolks',     href: '#' },
+  { label: 'Wine Bar',       href: '#' },
   { label: 'Manger',         href: '#manger' },
   { label: 'Jouer',          href: '#jouer' },
   { label: 'Offres groupes', href: '#groupes' },
@@ -14,21 +14,34 @@ const NAV = [
 
 export default function Navbar({ onReserve }: NavbarProps) {
   const [scrolled,  setScrolled]  = useState(false)
+  const [hidden,    setHidden]    = useState(false)
   const [menuOpen,  setMenuOpen]  = useState(false)
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 60)
-    window.addEventListener('scroll', fn)
+    let lastY = window.scrollY
+
+    const fn = () => {
+      const currentY = window.scrollY
+      setScrolled(currentY > 60)
+      if (currentY > lastY && currentY > 120) {
+        setHidden(true)   // scroll vers le bas → masquer
+      } else {
+        setHidden(false)  // scroll vers le haut → afficher
+      }
+      lastY = currentY
+    }
+
+    window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
   }, [])
 
   return (
     <>
-      <header className={`Header${scrolled ? ' Header--scrolled' : ''}`}>
+      <header className={`Header${scrolled ? ' Header--scrolled' : ''}${hidden ? ' Header--hidden' : ''}`}>
         {/* Logo centré */}
         <a href="#" className="Header__logo">
-          <span className="Header__logo-lucky">Lucky</span>
-          <span className="Header__logo-folks">Folks</span>
+          <span className="Header__logo-lucky">Wine</span>
+          <span className="Header__logo-folks">Bar</span>
           <span className="Header__logo-tag">Eat · Drink · Play</span>
         </a>
 
