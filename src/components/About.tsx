@@ -1,11 +1,5 @@
 import './About.css'
 
-const PHOTOS = [
-  { src: '/terrasse.jpg',  alt: 'Terrasse Wine Bar'  },
-  { src: '/room.jpg',      alt: 'Salle Wine Bar'     },
-  { src: '/ovisconte.jpg', alt: 'Ambiance Wine Bar'  },
-]
-
 export default function About() {
   return (
     <section className="About is--red">
