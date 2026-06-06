@@ -4,7 +4,6 @@ type EventColor = 'amber' | 'red' | 'green'
 
 interface EventCard {
   color:   EventColor
-  emoji:   string
   tag:     string
   freq:    string
   title:   string
@@ -17,7 +16,6 @@ interface EventCard {
 const EVENTS: EventCard[] = [
   {
     color: 'amber',
-    emoji: '🎤',
     tag:   'Karaoké',
     freq:  'Chaque vendredi soir',
     title: 'Soirée Karaoké Privé',
@@ -28,17 +26,15 @@ const EVENTS: EventCard[] = [
   },
   {
     color: 'red',
-    emoji: '🧠',
     tag:   'Quiz Night',
     freq:  'Chaque samedi · 20h',
     title: 'Lucky Quiz Night',
-    desc:  'Formez votre équipe et partez à la conquête du tableau d\'honneur. Culture générale, musique, sport.',
+    desc:  'Formez votre équipe et partez à la conquête du tableau d\'honneur.',
     img:   '/event-quiz.jpg',
     cta:   'Rejoindre',
   },
   {
     color: 'green',
-    emoji: '🎯',
     tag:   'Tournoi',
     freq:  'Chaque dimanche · 15h',
     title: 'Tournoi de Fléchettes',
@@ -49,7 +45,6 @@ const EVENTS: EventCard[] = [
   },
   {
     color: 'amber',
-    emoji: '🍻',
     tag:   'Afterwork',
     freq:  'Chaque jeudi · 18h – 21h',
     title: 'Happy Hour Lucky',
@@ -73,7 +68,7 @@ export default function Events() {
       {/* ── En-tête ── */}
       <div className="Events__header">
         <div className="Events__header-left">
-          <span className="Events__label">Agenda</span>
+          <span className="Events__eyebrow">Agenda</span>
           <h2 className="Events__title">Ne manquez<br />rien.</h2>
         </div>
         <p className="Events__subtitle">
@@ -82,31 +77,51 @@ export default function Events() {
         </p>
       </div>
 
-      {/* ── Galerie horizontale ── */}
-      <div className="Events__gallery" role="list">
+      {/* ── Bento grid ── */}
+      <div className="Events__grid">
         {EVENTS.map((ev, i) => (
-          <div className="Events__card" role="listitem" key={i}>
-
-            {/* Bloc image haut */}
-            <div className={`Events__card-top Events__card-top--${ev.color}`}>
-              <img src={ev.img} alt="" aria-hidden="true" className="Events__card-top-img" />
-              {ev.isNew && <span className="Events__card-new">Nouveau</span>}
-              <span className="Events__card-tag">{ev.tag}</span>
-              {/* <span className="Events__card-emoji" aria-hidden="true">{ev.emoji}</span> */}
+          <article
+            className={`Events__card Events__card--${i} Events__card--${ev.color}`}
+            key={i}
+          >
+            {/* Photo plein-bleed */}
+            <div className="Events__card-photo">
+              <img src={ev.img} alt="" aria-hidden="true" />
             </div>
 
-            {/* Bloc info bas */}
-            <div className="Events__card-bottom">
-              <span className="Events__card-freq">{ev.freq}</span>
-              <h3 className="Events__card-title">{ev.title}</h3>
-              <p className="Events__card-desc">{ev.desc}</p>
-              <a href="#reservation" className={`Events__card-cta Events__card-cta--${ev.color}`}>
-                {ev.cta}
-                <span aria-hidden="true"> →</span>
-              </a>
-            </div>
+            {/* Gradient overlay */}
+            <div className="Events__card-gradient" aria-hidden="true" />
 
-          </div>
+            {/* Contenu */}
+            <div className="Events__card-content">
+
+              {/* Badges haut */}
+              <div className="Events__card-badges">
+                {ev.isNew && <span className="Events__badge-new">Nouveau</span>}
+                <span className={`Events__badge-tag Events__badge-tag--${ev.color}`}>
+                  {ev.tag}
+                </span>
+              </div>
+
+              {/* Texte + CTA bas */}
+              <div className="Events__card-body">
+                <span className="Events__card-freq">{ev.freq}</span>
+                <h3 className="Events__card-title">{ev.title}</h3>
+                <p className="Events__card-desc">{ev.desc}</p>
+                <a
+                  href="#reserver"
+                  className={`Events__card-cta Events__card-cta--${ev.color}`}
+                >
+                  {ev.cta}
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" strokeWidth="2.5"
+                    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
         ))}
       </div>
 

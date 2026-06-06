@@ -7,6 +7,7 @@ import Place        from './components/Place'
 import PageLinks    from './components/PageLinks'
 import MenuVideo       from './components/MenuVideo'
 import Events       from './components/Events'
+import Gallery      from './components/Gallery'
 import Faq          from './components/Faq'
 import Visit        from './components/Visit'
 import Reservation  from './components/Reservation'
@@ -45,19 +46,20 @@ export default function App() {
         <Navbar onReserve={openPanel} />
         <ScrollArrow />
         <main>
-          <div id="hero">    <Hero />     </div>
-          <div id="about">   <About />    </div>
-          <MenuVideo /> {/* conserve son propre id="carte-video" */}
-          <div id="pagelinks"><PageLinks /></div>
-          <div id="events">  <Events />   </div>
+          <div id="hero">      <Hero />      </div>
+          <div id="about">     <About />     </div>
+          <MenuVideo />        {/* id="carte-video" */}
+          <div id="events">    <Events />    </div>
+          <div id="gallery">   <Gallery />   </div>
+          <div id="place">     <Place />     </div>
+          <div id="pagelinks"> <PageLinks /> </div>
+          <div id="faq">       <Faq />       </div>
           <Reservation
             panelOpen={panelOpen}
             onOpenPanel={openPanel}
             onClosePanel={closePanel}
-          />{/* conserve id="reserver" */}
-          <div id="place">   <Place />    </div>
-          <div id="faq">     <Faq />      </div>
-          <div id="visit">   <Visit />    </div>
+          />{/* id="reserver" */}
+          <div id="visit">     <Visit />     </div>
         </main>
         <Footer />
       </div>
