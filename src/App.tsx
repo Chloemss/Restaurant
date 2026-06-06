@@ -49,7 +49,7 @@ export default function App() {
           <div id="hero">      <Hero />      </div>
           <div id="about">     <About />     </div>
           <MenuVideo />        {/* id="carte-video" */}
-          <div id="events">    <Events />    </div>
+          {/* <div id="events">    <Events />    </div> */}
           <div id="gallery">   <Gallery />   </div>
           <div id="place">     <Place />     </div>
           <div id="pagelinks"> <PageLinks /> </div>
