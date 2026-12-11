@@ -185,7 +185,7 @@
   flex: 1;
   position: relative;
   display: flex;
-  align-items: flex-end;         /* texte ancré en bas */
+  align-items: flex-end;
   justify-content: flex-start;
   overflow: hidden;
   transition: flex 0.85s cubic-bezier(0.77, 0, 0.175, 1);

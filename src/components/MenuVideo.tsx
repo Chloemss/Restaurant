@@ -276,15 +276,15 @@ export default function MenuVideo() {
 
         {/* ── Colonne déco : lettres ↔ vidéo (CSS grid stacking) ── */}
         <div
+          className="Menu__deco-col"
           aria-hidden="true"
           style={{
-            display:              'grid',
             gridTemplateColumns:  '160px',
             gridTemplateRows:     'auto',
             paddingTop:           '0.5rem',
             userSelect:           'none',
             alignItems:           'start',
-            pointerEvents:        'none', /* la colonne déco ne doit jamais intercepter les events */
+            pointerEvents:        'none',
           }}
         >
           {/* Lettres — cellule [1,1] */}

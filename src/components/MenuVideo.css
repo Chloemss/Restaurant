@@ -97,3 +97,9 @@
     transform: none;
   }
 }
+
+.Menu__deco-col { display: grid; }
+
+@media (max-width: 768px) {
+  .Menu__deco-col { display: none !important; }
+}
